@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script src="senha.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resin Guide 3D · Guia de lavagem e cura</title>
+<meta name="author" content="Matheus Melo">
+<meta name="copyright" content="© 2026 Matheus Melo. Todos os direitos reservados.">
+<!--
+Resin Guide 3D
+Desenvolvido por Matheus Melo · Instagram @dr.matheus.melo
+© 2026 Matheus Melo. Todos os direitos reservados.
+Uso pessoal permitido. Para redistribuir, modificar ou comercializar este guia,
+solicite autorização de Matheus Melo. Preserve os créditos e as fontes dos fabricantes.
+-->
+<style>
+:root {
+  color-scheme:light; --bg:#f4f5fc; --paper:#fff; --ink:#202341; --muted:#515879;
+  --line:#dcdff0; --accent:#4b3ab1; --soft:#eeebff; --warn:#744411; --warn-bg:#fff1d9;
+  --blue:#e1ebff; --lavender:#ede4ff; --glow:#dfe7ff; --art-line:#526cb1;
+}
+:root[data-theme=dark] {
+  color-scheme:dark; --bg:#14152a; --paper:#1d203a; --ink:#f1efff; --muted:#c0c4e4;
+  --line:#414568; --accent:#c4b5ff; --soft:#2d2a50; --warn:#ffce8f; --warn-bg:#3b2d20;
+  --blue:#24345d; --lavender:#35274f; --glow:#25264a; --art-line:#9eb4f1;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:radial-gradient(ellipse at 75% 0,var(--glow),transparent 55%) var(--bg); color:var(--ink); font:1rem/1.55 system-ui,sans-serif }
+main,.top { max-width:1160px; margin:auto; padding-inline:clamp(16px,4vw,40px) }
+header { border-bottom:1px solid var(--line) }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:68px }
+.brand { display:flex; align-items:center; gap:10px; font-weight:750 }
+.brand svg { background:var(--accent); color:var(--paper); padding:6px; border-radius:10px }
+.intro { padding-block:36px 24px }
+h1,h2,h3,p { margin:0 }
+h1 { font:normal clamp(2.7rem,6vw,5.1rem)/.99 Georgia,serif; letter-spacing:-.055em }
+.intro p { color:var(--muted); margin-top:15px }
+.panel,.card { border:1px solid var(--line); background:var(--paper); border-radius:18px }
+.selection { padding:20px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:end }
+.selection small { display:block; color:var(--muted) }
+.selection label { display:block; font-weight:700; margin-bottom:5px }
+select,button { font:inherit; color:inherit; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:7px 12px }
+select { max-width:100% }
+#resin { width:100% }
+button { cursor:pointer; font-weight:650 }
+button:hover:not(:disabled) { background:var(--soft) }
+button:disabled { opacity:.57; cursor:default }
+button.primary { background:var(--accent); color:var(--paper); border-color:var(--accent) }
+button.primary:hover:not(:disabled) { filter:brightness(.88); background:var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.badge { display:inline-block; justify-self:end; padding:7px 12px; border-radius:100px; color:var(--accent); background:var(--soft); font-size:.88rem; font-weight:700 }
+.pending { color:var(--warn); background:var(--warn-bg) }
+.preparation { margin-top:22px; padding:20px }
+.prep-layout { display:grid; grid-template-columns:100px 1fr; gap:20px; align-items:start }
+.prep-art { width:100px; height:120px; color:var(--accent); border-radius:16px; background:var(--soft) }
+.prep-stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px }
+.prep-label { color:var(--muted); font-size:.87rem }
+.prep-value { font-size:1.22rem; font-weight:750; margin:3px 0 6px }
+.prep-detail { color:var(--muted); font-size:.93rem }
+.prep-source { margin-top:12px; font-size:.86rem }
+@media(max-width:570px) {
+  .prep-layout,.prep-stats { grid-template-columns:1fr }
+  .prep-art { width:76px; height:86px }
+}
+.section-title { margin:25px 0 12px; font-size:1.3rem }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+.card { min-width:0; overflow:hidden; display:flex; flex-direction:column }
+.art { display:block; width:100%; height:145px; color:var(--ink); background:linear-gradient(125deg,var(--blue),var(--soft)) }
+.art.dry { background:linear-gradient(125deg,var(--soft),var(--blue)) }
+.art.uv { background:linear-gradient(125deg,var(--lavender),var(--soft)) }
+.card-body { padding:17px; flex:1; display:flex; flex-direction:column }
+h3 { font-size:1.23rem; letter-spacing:-.025em }
+.metric { font-size:1.45rem; font-weight:750; margin:6px 0 4px; color:var(--accent) }
+.description { color:var(--muted); font-size:.94rem; margin-bottom:14px }
+.controls { margin-top:auto; border-top:1px solid var(--line); padding-top:12px }
+.timer-line,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px }
+.timer-line { justify-content:space-between; margin-bottom:7px }
+.timer { font:700 1.85rem/1.2 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+.status { min-height:1.4em; color:var(--muted); font-size:.86rem; margin-top:8px }
+.notice { padding:12px; border-radius:10px; font-size:.9rem }
+.checklist { margin-top:20px; padding:20px }
+.check-head { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center }
+.check-head h2 { font-size:1.3rem }
+.check-head p,footer,.note { color:var(--muted); font-size:.9rem }
+progress { width:100%; height:8px; accent-color:var(--accent); margin:10px 0 }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.checks label { display:flex; gap:9px; align-items:flex-start; padding:9px; min-height:44px; background:var(--soft); border-radius:8px; cursor:pointer }
+input { width:18px; height:18px; flex:none; accent-color:var(--accent); margin:3px 0 0 }
+.note { margin-top:12px }
+footer { margin:18px 0 34px }
+summary { cursor:pointer; font-weight:700; color:var(--ink) }
+a { color:var(--accent) }
+.timer-meter { display:block; margin:4px 0 10px }
+.controls[data-state="running"] .timer { color:var(--accent) }
+.controls[data-state="done"] .status { color:var(--accent); font-weight:700 }
+@media (prefers-reduced-motion:no-preference) {
+  button,.card { transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s }
+  .drop { animation:drop-bob 3s ease-in-out infinite }
+  .air { stroke-dasharray:22 6; animation:air-flow 3s linear infinite }
+  .rays { animation:uv-glow 2.8s ease-in-out infinite }
+  .controls[data-state="done"] .timer { animation:timer-done .45s ease-out }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 13%,transparent) }
+}
+@keyframes drop-bob { 50% { transform:translateY(-5px) } }
+@keyframes air-flow { to { stroke-dashoffset:-28 } }
+@keyframes uv-glow { 50% { opacity:.4 } }
+@keyframes timer-done { 50% { transform:scale(1.12) } }
+@media(max-width:820px) { .grid { grid-template-columns:1fr 1fr } }
+@media(max-width:570px) {
+  .grid,.selection,.checks { grid-template-columns:1fr }
+  .badge { justify-self:start }
+  .intro { padding-top:28px }
+  .card-body { padding:16px }
+}
+
+.printing { padding:20px; margin-top:22px }
+.printing h2,.preparation h2 { font-size:1.3rem }
+.printer-picker { display:block; margin:16px 0 12px }
+.printer-picker span { display:block; font-weight:700; margin-bottom:6px }
+#printer { width:100% }
+.param-heading { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin:12px 0 }
+.param-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0 }
+.param-stat { padding:14px; border-radius:12px; background:var(--soft); min-width:0 }
+.param-stat p { font-size:.84rem; color:var(--muted) }
+.param-stat strong { display:block; font-size:1.2rem; margin-top:5px; overflow-wrap:anywhere }
+.param-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.93rem }
+.param-table th,.param-table td { text-align:left; border-bottom:1px solid var(--line); padding:9px 4px; vertical-align:top }
+.param-table th { font-weight:600; width:60% }
+.param-table caption { text-align:left; color:var(--muted); margin-bottom:6px }
+.tutorial { margin-top:16px; padding-top:15px; border-top:1px solid var(--line) }
+.tutorial ol { padding-left:22px; color:var(--muted) }
+.tutorial li { margin-bottom:8px }
+.source-dialog { width:min(1100px,96vw); height:90dvh; max-height:94dvh; max-width:96vw; padding:0; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.source-dialog::backdrop { background:#11152c99; backdrop-filter:blur(5px) }
+.source-shell { display:flex; flex-direction:column; height:100% }
+.source-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line) }
+.source-toolbar h2 { font-size:1.05rem }
+.source-help { padding:10px 16px; background:var(--soft); font-size:.85rem; color:var(--muted) }
+.source-help a { display:inline-block; margin-left:6px }
+#source-frame { display:block; border:0; width:100%; flex:1; min-height:0; background:#fff }
+body.modal-open { overflow:hidden }
+@media(max-width:570px) {
+  .param-summary { grid-template-columns:1fr }
+  .source-dialog { width:96vw; height:94dvh }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .source-dialog[open] { animation:dialog-in .2s ease-out }
+}
+@keyframes dialog-in { from { opacity:0; transform:translateY(12px) scale(.98) } to { opacity:1; transform:none } }
+
+ .credits { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:18px; margin-top:18px; border-top:1px solid var(--line) }
+.credits strong { color:var(--ink) }
+.credits p + p { margin-top:5px }
+.about-dialog { width:min(580px,94vw); height:auto; max-height:90dvh }
+.about-body { padding:20px; overflow-y:auto }
+.about-body p + p { margin-top:14px }
+.about-body a { overflow-wrap:anywhere }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+.compact-details { margin-top:12px; font-size:.9rem }
+.art { height:110px }
+.intro { padding-block:26px 20px }
+h1 { font-size:clamp(2.3rem,5vw,4rem) }
+.prep-art { height:92px; width:76px }
+.prep-layout { grid-template-columns:76px 1fr }
+.prep-stats { margin-top:8px }
+.param-heading { justify-content:flex-end }
+.printer-picker { margin-top:12px }
+@media(max-width:570px) { .prep-layout { grid-template-columns:1fr } .prep-art { display:none } }
+.custom-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px }
+.custom-fields label { display:block; font-size:.9rem }
+.custom-fields input,.custom-fields textarea { display:block; width:100%; height:auto; min-height:44px; margin:5px 0 0; padding:9px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font:inherit }
+.custom-fields .wide { grid-column:1/-1 }
+.custom-fields textarea { resize:vertical }
+.sound-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px }
+.sound-controls label { display:flex; align-items:center; gap:7px }
+@media(max-width:570px) { .custom-fields { grid-template-columns:1fr } }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:16px }
+button,select,input,textarea,summary { touch-action:manipulation }
+main { padding-bottom:env(safe-area-inset-bottom,0px) }
+.panel,.prep-layout > div,.printing,.selection > div { min-width:0 }
+p,a,th,td { overflow-wrap:anywhere }
+.param-table { table-layout:fixed }
+summary { min-height:44px; padding-block:10px }
+.source-toolbar h2 { min-width:0; overflow-wrap:anywhere }
+.source-toolbar button { flex-shrink:0 }
+.about-dialog[open] { display:flex; flex-direction:column }
+.about-dialog .source-toolbar { flex-shrink:0 }
+.about-body { min-height:0; overscroll-behavior:contain }
+@media(pointer:coarse) {
+  button,select { min-height:48px }
+  .checks label,.sound-controls label { min-height:48px; align-items:center }
+  input[type="checkbox"] { width:22px; height:22px }
+}
+@media(max-width:570px) {
+  main,.top {
+    padding-left:max(12px,env(safe-area-inset-left,0px));
+    padding-right:max(12px,env(safe-area-inset-right,0px));
+  }
+  .top { gap:8px; min-height:60px }
+  .brand { gap:7px; font-size:.9rem }
+  .brand svg { width:28px; height:28px; flex-shrink:0 }
+  #theme { font-size:.875rem; padding-inline:9px; flex-shrink:0 }
+  .intro { padding-block:20px 16px }
+  .intro p { font-size:.88rem; margin-top:10px }
+  .selection,.preparation,.printing,.checklist { padding:14px; border-radius:14px }
+  .selection { gap:10px }
+  .preparation,.printing,.checklist { margin-top:14px }
+  select,input,textarea,.custom-fields input,.custom-fields textarea { font-size:16px }
+  select { min-width:0; padding-inline:8px }
+  .prep-stats { gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .prep-value { font-size:1.06rem }
+  .prep-label { font-size:.82rem }
+  .badge { max-width:100%; font-size:.82rem; border-radius:10px; padding:6px 9px }
+  .param-heading { margin:8px 0 }
+  .param-summary { gap:7px }
+  .param-stat { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px }
+  .param-stat p { font-size:.88rem }
+  .param-stat strong { text-align:right; font-size:1.05rem; margin:0; max-width:60% }
+  .section-title { margin-top:20px }
+  .grid { gap:12px }
+  .art { height:80px }
+  .card-body { padding:14px }
+  .actions { gap:10px }
+  .actions button { flex:1; min-height:48px }
+  .timer { font-size:2.2rem }
+  .timer-line select { min-height:48px }
+  .check-head { align-items:flex-start }
+  #new { width:100% }
+  .sound-controls { gap:8px }
+  .sound-controls label { flex:1 1 170px }
+  .sound-controls .status { flex-basis:100%; margin-top:0 }
+  .credits { gap:10px }
+  #about-open { width:100% }
+  .source-dialog {
+    width:100%; max-width:100%; height:100vh; height:100dvh;
+    max-height:100vh; max-height:100dvh; margin:0; border:0; border-radius:0;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .source-toolbar { padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px)); gap:8px }
+  .source-toolbar h2 { font-size:.95rem }
+  .source-help { padding:10px 12px }
+  .source-help a { min-height:44px; padding-block:10px; margin-left:0 }
+  .source-shell { min-height:0 }
+  .about-dialog { height:auto; max-height:100dvh; margin:auto }
+  .about-body { padding:16px }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .source-dialog { height:100vh; height:100dvh; max-height:100dvh }
+  .source-toolbar { padding-block:6px }
+  .source-help { padding-block:6px }
+  .about-dialog { height:auto; max-height:100dvh }
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Resin Guide 3D</div>
+  <button id="theme" type="button" aria-pressed="false">Tema escuro</button>
+</div></header>
+<main>
+  <div class="intro">
+    <h1>Lavagem e pós-cura</h1>
+    <p>Phrozen Sonic Mini 8K S · Anycubic Wash &amp; Cure 3</p>
+  </div>
+  <noscript><p class="notice pending">Ative o JavaScript no navegador para consultar os protocolos e usar os cronômetros.</p></noscript>
+  <section class="panel selection" aria-label="Selecionar resina">
+    <div>
+      <label for="resin">Resina</label>
+      <select id="resin">
+        <option value="diamond">Makertech · Bio Crown Diamond</option>
+        <option value="mt">FGM · VoxelPrint Ceramic B1 MT</option>
+        <option value="lt">FGM · VoxelPrint Ceramic B2 LT</option>
+        <option value="model">Makertech · Model Bege LCD</option>
+        <option value="splint">Makertech · Bio Splint</option>
+      </select>
+    </div>
+    <span id="validation" class="badge pending" role="status">Pós-cura na Anycubic a confirmar</span>
+  </section>
+  <section class="panel preparation" aria-labelledby="prep-title">
+    <div class="prep-layout">
+      <svg class="prep-art" role="img" aria-label="Termômetro para conferir a temperatura da resina antes da impressão" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M42 69V27a10 10 0 0 1 20 0v42a19 19 0 1 1-20 0Z" fill="var(--paper)"/>
+        <path d="M52 39v44"/><circle cx="52" cy="86" r="8" fill="currentColor"/>
+        <path class="rays" d="M70 32h9m-9 13h6m-6 13h9"/>
+      </svg>
+      <div>
+        <h2 id="prep-title">Antes de imprimir</h2>
+        <div class="prep-stats">
+          <div><p class="prep-label">Temperatura da resina</p><p class="prep-value" id="prep-temp"></p></div>
+          <div><p class="prep-label">Aquecimento</p><p class="prep-value" id="prep-time"></p></div>
+        </div>
+        <p class="note" id="prep-quick"></p>
+        <details class="compact-details">
+          <summary>Detalhes do preparo e fonte</summary>
+          <p class="note" id="prep-temp-info"></p>
+          <p class="note" id="prep-time-info"></p>
+          <p class="note" id="prep-mix"></p>
+          <p class="prep-source"><a id="prep-source"></a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel printing" aria-labelledby="printing-title">
+    <h2 id="printing-title">Parâmetros de impressão</h2>
+    <label class="printer-picker" for="printer"><span>Impressora</span><select id="printer"></select></label>
+    <div class="param-heading"><strong id="param-pair" class="sr-only"></strong><span id="param-status" class="badge" role="status"></span></div>
+    <p id="param-empty" class="notice pending" hidden>Perfil não encontrado para esta combinação. Confirme com o fabricante.</p>
+    <div id="param-content">
+      <div class="param-summary" id="param-summary"></div>
+      <details><summary>Ver todos os parâmetros publicados</summary><table class="param-table"><caption id="param-caption"></caption><tbody id="param-rows"></tbody></table></details>
+    </div>
+    <p class="note" id="param-adapted" hidden>* Perfil da Sonic Mini 8K usado como referência para a 8K S. Calibre e confirme a compatibilidade antes do uso.</p>
+    <p class="note" id="param-scope"></p>
+    <details class="compact-details">
+      <summary>Fonte e atualização</summary>
+      <p class="prep-source"><a id="param-source" href="https://seletor.makertechlabs.com.br/">Consultar fonte oficial</a></p>
+      <p class="note">Consulta em 19/11/2026. Confirme versão, cor e lote. “Não informado” indica um campo sem valor na fonte.</p>
+    </details>
+    <details class="compact-details" id="custom-details">
+      <summary>Meus ajustes <span id="custom-indicator"></span></summary>
+      <p class="note">Para a resina e impressora selecionadas. Confira a calibração antes de usar.</p>
+      <form id="custom-form">
+        <div class="custom-fields">
+          <label>Camada (mm)<input id="custom-layer" type="number" min="0.001" step="any" inputmode="decimal"></label>
+          <label>Exposição normal (s)<input id="custom-exposure" type="number" min="0.001" step="any" inputmode="decimal"></label>
+          <label>Exposição de base (s)<input id="custom-base" type="number" min="0.001" step="any" inputmode="decimal"></label>
+          <label>Camadas de base<input id="custom-layers" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="wide">Observações / lote<textarea id="custom-note" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button type="submit" class="primary">Salvar meus ajustes</button>
+          <button type="button" id="custom-remove">Apagar ajustes</button>
+        </div>
+        <p class="status" id="custom-status" role="status"></p>
+      </form>
+      <p class="note">Salvos neste navegador. Limpar os dados do navegador pode apagar seus ajustes.</p>
+    </details>
+    <details class="tutorial">
+      <summary>Como configurar no fatiador</summary>
+      <ol>
+        <li>Escolha a impressora exata e crie o perfil da resina no fatiador.</li>
+        <li>Preencha camada, exposição e base. Confira os demais valores em “Ver todos os parâmetros publicados”.</li>
+        <li>Prepare a resina e faça a calibração indicada pelo fabricante. Confirme as unidades de velocidade e os campos sem valor publicado.</li>
+      </ol>
+    </details>
+  </section>
+
+  <h2 class="section-title">Lavagem e cura</h2>
+  <div class="grid">
+    <article class="card">
+      <svg class="art" role="img" aria-label="Pano umedecido e gota de álcool para limpeza da peça" viewBox="0 0 320 145" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="160" cy="116" rx="98" ry="12" fill="#6662be" fill-opacity=".16" stroke="none"/>
+        <path d="m75 99 46-48 93 23-46 42z" fill="var(--paper)"/><path d="m75 99 13 8 81 16 45-42v-7m-46 42v7M92 96l69 14 36-32" stroke="var(--art-line)"/>
+        <path d="M149 64c-7-4-12-13-8-20 4-7 15-5 20-2 7-5 20-5 23 3 4 8-5 17-10 20-7 5-18 4-25-1z" fill="#e6cf9b"/>
+        <path class="drop" d="M226 33c6 10 12 15 12 22a12 12 0 1 1-24 0c0-7 6-12 12-22z" fill="#97b2ff"/><path d="M221 57q0 5 5 6m-99-28h-14m7-7v14"/>
+      </svg>
+      <div class="card-body">
+        <h3>1. Lavagem</h3>
+        <p class="metric" id="wash-time"></p>
+        <p class="description" id="wash-info"></p>
+        <div id="wash-controls" class="controls">
+          <div class="timer-line">
+            <span class="timer" role="timer" aria-label="Tempo restante de lavagem"></span>
+            <select id="wash-duration" aria-label="Duração da lavagem"></select>
+          </div>
+          <progress class="timer-meter" value="0" max="1" aria-hidden="true"></progress>
+          <div class="actions">
+            <button type="button" class="primary toggle">Iniciar</button>
+            <button type="button" class="reset">Reiniciar</button>
+          </div>
+          <p class="status" role="status"></p>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <svg class="art dry" role="img" aria-label="Peça sobre uma bancada com linhas de circulação de ar" viewBox="0 0 320 145" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="161" cy="111" rx="90" ry="11" fill="#6662be" fill-opacity=".15" stroke="none"/>
+        <path d="M135 91q-15-12-14-26c0-13 17-16 32-9 14-8 34-6 36 7q2 12-12 27l-7 14h-30z" fill="#e6cf9b"/>
+        <path class="air" d="M61 46h43q16 0 16-12m-64 38h42m-29 17h24m109-50h47q14 0 14-10m-54 36h46m-53 22h30q13 0 13-10" stroke="var(--art-line)"/><path d="M87 110h149"/>
+      </svg>
+      <div class="card-body">
+        <h3>2. Secagem</h3>
+        <p class="metric" id="dry-time"></p>
+        <p class="description" id="dry-info"></p>
+      </div>
+    </article>
+    <article class="card">
+      <svg class="art uv" role="img" aria-label="Peça sobre um prato giratório dentro de uma câmara de luz UV" viewBox="0 0 320 145" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M94 109V50q0-20 21-23h88q21 3 21 23v59" fill="#a99acb" fill-opacity=".25"/>
+        <rect x="87" y="108" width="144" height="14" rx="5" fill="var(--paper)"/>
+        <ellipse cx="159" cy="99" rx="41" ry="8" fill="#a99acb"/>
+        <path d="M145 97q-15-9-7-20 7-7 20-2 14-6 21 2 7 10-8 20z" fill="#e6cf9b"/>
+        <path class="rays" d="M159 45v15m-23-12 7 12m39-12-7 12m-68 20 5 3m99-3-5 3" stroke="#936ec6"/>
+      </svg>
+      <div class="card-body">
+        <h3>3. Pós-cura UV</h3>
+        <p class="metric" id="cure-time"></p>
+        <p class="description" id="cure-info"></p>
+        <div id="cure-controls" class="controls" hidden>
+          <div class="timer-line"><span class="timer" role="timer" aria-label="Tempo restante de pós-cura"></span></div>
+          <progress class="timer-meter" value="0" max="1" aria-hidden="true"></progress>
+          <div class="actions">
+            <button type="button" class="primary toggle">Iniciar</button>
+            <button type="button" class="reset">Reiniciar</button>
+          </div>
+          <p class="status" role="status"></p>
+        </div>
+        <p id="cure-warning" class="notice pending">Confirme o protocolo na Wash &amp; Cure 3 com a Makertech antes do uso. Cronômetro de cura indisponível.</p>
+      </div>
+    </article>
+  </div>
+  <section class="panel checklist" aria-labelledby="check-title">
+    <div class="check-head">
+      <div><h2 id="check-title">Checklist</h2><p id="count" role="status">0 de 4 etapas concluídas</p></div>
+      <button type="button" id="new">Novo processamento</button>
+    </div>
+    <progress id="progress" value="0" max="4" aria-label="Etapas concluídas"></progress>
+    <div class="checks">
+      <label><input type="checkbox"><span>Peça retirada e excesso de resina removido</span></label>
+      <label><input type="checkbox"><span>Lavagem concluída</span></label>
+      <label><input type="checkbox"><span id="dry-check"></span></label>
+      <label><input type="checkbox"><span id="cure-check"></span></label>
+    </div>
+    <div class="sound-controls">
+      <label><input type="checkbox" id="sound-enabled" checked> Aviso sonoro ao terminar</label>
+      <button type="button" id="sound-test">Testar som</button>
+      <span class="status" id="sound-status" role="status"></span>
+    </div>
+    <p class="note" id="storage-status" role="status" hidden></p>
+    <p class="note">Use luvas nitrílicas e óculos. Mantenha a página aberta durante a contagem e acione a estação separadamente.</p>
+    <p class="note">Uso intraoral exige protocolo validado de impressão e pós-cura.</p>
+  </section>
+  <footer>
+    <details>
+      <summary>Fontes dos protocolos</summary>
+      <ul>
+        <li><a href="https://blog.makertechlabs.com.br/impressao-3d-como-o-aquecimento-e-mistura-adequados-das-resinas-transformam-seus-trabalhos/">Makertech · Preparo, aquecimento e mistura de resinas com carga</a></li>
+        <li><a href="https://fgmdentalgroup.com/intl/voxelprint/">FGM · VoxelPrint Ceramic, seção de pós-processamento</a></li>
+        <li><a href="https://imagens.makertechlabs.com.br/ifu/IFU%20-%20Bio%20Crown%20Diamond%20-%20Rev.%2001.pdf">Makertech · Instruções de uso da Bio Crown Diamond, rev. 01</a></li>
+        <li><a href="https://www.makertechlabs.com.br/Produto/resina-3d-prizma-model-makertech-lcd-70130">Makertech · Model LCD</a></li>
+        <li><a href="https://www.makertechlabs.com.br/resinas-3d-biocompativeis/prizma-bio-splint">Makertech · Bio Splint</a></li>
+        <li><a href="https://imagens.makertechlabs.com.br/ifu/Manual%20Prizma%20Bio%20Splint%2002_05_2025%20rev%2000.pdf">Makertech · Instruções de uso da Bio Splint, rev. 00</a></li>
+        <li><a href="https://www.makertechlabs.com.br/ifu">Makertech · Instruções de uso e suporte</a></li>
+      </ul>
+    </details>
+    <div class="credits">
+      <div>
+        <p><strong>Desenvolvido por Matheus Melo</strong> · <a href="https://www.instagram.com/dr.matheus.melo/">@dr.matheus.melo</a></p>
+        <p>© 2026 Matheus Melo. Todos os direitos reservados.</p>
+      </div>
+      <button id="about-open" type="button">Sobre o guia e uso</button>
+    </div>
+  </footer>
+</main>
+
+<dialog id="about-dialog" class="source-dialog about-dialog" aria-labelledby="about-title">
+  <div class="source-toolbar">
+    <h2 id="about-title">Sobre o Resin Guide 3D</h2>
+    <button id="about-close" type="button" autofocus>Fechar ×</button>
+  </div>
+  <div class="about-body">
+    <p><strong>Desenvolvido por Matheus Melo</strong><br><a href="https://www.instagram.com/dr.matheus.melo/">Instagram · @dr.matheus.melo</a></p>
+    <p>© 2026 Matheus Melo. Todos os direitos reservados sobre o desenvolvimento e a apresentação deste guia.</p>
+    <p>Uso pessoal permitido. Para redistribuir, modificar ou comercializar este guia, solicite autorização de Matheus Melo pelo Instagram. Preserve os créditos e as fontes dos fabricantes.</p>
+    <p>Os protocolos e parâmetros técnicos têm as fontes dos respectivos fabricantes indicadas no guia. Consulte as instruções vigentes do produto e do lote.</p>
+  </div>
+</dialog>
+<dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+  <div class="source-shell">
+    <div class="source-toolbar"><h2 id="source-title">Fonte do fabricante</h2><button id="source-close" type="button" autofocus>Fechar ×</button></div>
+    <p class="source-help">A fonte precisa de internet. Se o site bloquear a exibição ou o PDF ficar em branco, use <a id="source-fallback" target="_blank" rel="noopener noreferrer" data-external-tab>Abrir em outra aba</a>.</p>
+    <iframe id="source-frame" title="Consulta à fonte do fabricante" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+
+const byId = id => document.getElementById(id);
+const resin = byId('resin');
+const washDuration = byId('wash-duration');
+const checks = [...document.querySelectorAll('.checks input')];
+
+const voxel = {
+  prepTemp: '22–35 °C',
+  prepTempInfo: 'Faixa recomendada nas instruções de uso da VoxelPrint Ceramic, aplicável às variantes MT e LT.',
+  prepTimeInfo: 'As instruções consultadas não estipulam minutos nem um ajuste de temperatura para aquecedor. Confira a temperatura da resina antes de imprimir.',
+  prepMix: 'Homogeneização antes do uso — agite bem por pelo menos 5 minutos.',
+  prepSource: 'https://twomedical.pt/es/index.php?controller=attachment&id_attachment=35',
+  prepSourceLabel: 'FGM · Instruções de uso, seção de preparo (PDF hospedado pelo distribuidor)',
+  washTime: 'Até 1 min de contato',
+  washInfo: 'Etanol acima de 90%, com pano e pincel macio. Retire o excesso de álcool imediatamente. Evite imersão em álcool concentrado.',
+  washOptions: [60],
+  dryTime: 'Secagem + 10 min de repouso',
+  dryInfo: 'Após secar completamente, aguarde pelo menos 10 min antes da cura.',
+  cureSeconds: 1800,
+  cureTime: '30 min',
+  cureInfo: 'Validado pela FGM para a Wash & Cure 3.'
+};
+
+const maker = {
+  washTime: '3–5 min',
+  washInfo: 'Lave com álcool isopropílico em movimento, conforme a instrução da resina.',
+  washOptions: [180, 240, 300],
+  dryTime: 'Secagem completa',
+  dryInfo: 'O álcool deve evaporar completamente antes da cura.'
+};
+
+const protocols = {
+  diamond: {
+    ...maker,
+    prepTemp: '25–38 °C',
+    prepTempInfo: 'Faixa ideal de trabalho na impressão indicada na instrução de uso da Diamond, rev. 01.',
+    prepTimeInfo: 'A instrução de uso não fixa minutos de aquecimento. Se refrigerada, deixe atingir a temperatura ambiente e a fluidez adequada. Confira a temperatura da resina antes de imprimir.',
+    prepMix: 'O artigo de preparo da Makertech cita 32 °C como temperatura ideal da resina. Os 40–50 °C citados para o misturador HM-100 são ajustes desse equipamento, com a resina mantida na faixa de 25–38 °C.',
+    prepSource: 'https://imagens.makertechlabs.com.br/ifu/IFU%20-%20Bio%20Crown%20Diamond%20-%20Rev.%2001.pdf',
+    prepSourceLabel: 'Makertech · Instruções de uso da Diamond, rev. 01',
+    cureTime: '5–25 min · referência',
+    cureInfo: 'Referência da Diamond, rev. 01. Aplicação na Anycubic a confirmar.'
+  },
+  mt: voxel,
+  lt: voxel,
+  model: {
+    ...maker,
+    prepTemp: 'A confirmar com a Makertech',
+    prepTempInfo: 'Não foi localizada uma faixa específica para Model Bege LCD nas fontes consultadas. Consulte a instrução do produto e do lote antes de definir o aquecimento.',
+    prepTimeInfo: 'Não foi localizado um tempo específico de aquecimento para Model Bege LCD nas fontes consultadas.',
+    prepMix: 'Confirme o preparo e a homogeneização aplicáveis à sua versão Model LCD com o fabricante.',
+    prepSource: 'https://www.makertechlabs.com.br/Produto/resina-3d-prizma-model-makertech-lcd-70130',
+    prepSourceLabel: 'Makertech · Ficha da Model LCD',
+    cureTime: '40–60 min · referência',
+    cureInfo: 'Referência para EzyCure. Aplicação na Anycubic a confirmar.'
+  },
+  splint: {
+    ...maker,
+    prepTemp: '25–38 °C',
+    prepTempInfo: 'Faixa ideal de trabalho na impressão indicada na instrução de uso da Bio Splint convencional, rev. 00.',
+    prepTimeInfo: 'A instrução de uso não fixa minutos de aquecimento. Se refrigerada, deixe atingir a temperatura ambiente e a fluidez adequada. Confira a temperatura da resina antes de imprimir.',
+    prepMix: 'Estas orientações são para a Bio Splint convencional. Confira a identificação do produto e a instrução do lote.',
+    prepSource: 'https://imagens.makertechlabs.com.br/ifu/Manual%20Prizma%20Bio%20Splint%2002_05_2025%20rev%2000.pdf',
+    prepSourceLabel: 'Makertech · Instruções de uso da Bio Splint, rev. 00',
+    washInfo: 'IFU rev. 00 indica água e detergente odontológico e/ou álcool 70%, em movimento. A ficha cita IPA. Confirme o método do seu lote.',
+    cureTime: '10–20 min · referência',
+    cureInfo: 'IFU rev. 00 indica 10–20 min. Ficha comercial cita 8–15 min. Confirme com a Makertech.'
+  }
+};
+
+
+const storageKey = 'resin-guide-v1';
+function readSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+function saveData(update) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ ...readSaved(), ...update }));
+    byId('storage-status').hidden = true;
+    return true;
+  } catch {
+    byId('storage-status').textContent = 'Este navegador não permitiu salvar os dados. Os controles continuam disponíveis nesta sessão.';
+    byId('storage-status').hidden = false;
+    return false;
+  }
+}
+
+const soundEnabled = byId('sound-enabled');
+soundEnabled.checked = readSaved().sound !== false;
+let audioContext;
+async function prepareAudio() {
+  if (!soundEnabled.checked) return false;
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine) throw new Error('Audio unavailable');
+    audioContext ??= new AudioEngine();
+    await audioContext.resume();
+    return audioContext.state === 'running';
+  } catch {
+    byId('sound-status').textContent = 'Som indisponível neste navegador.';
+    return false;
+  }
+}
+function playAlarm() {
+  if (!soundEnabled.checked) return;
+  if (!audioContext || audioContext.state !== 'running') {
+    byId('sound-status').textContent = 'Som suspenso pelo navegador. Use “Testar som”.';
+    return;
+  }
+  const now = audioContext.currentTime;
+  for (let index = 0; index < 3; index++) {
+    const oscillator = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+    const start = now + index * 0.35;
+    oscillator.frequency.value = 880;
+    volume.gain.setValueAtTime(0, start);
+    volume.gain.linearRampToValueAtTime(0.15, start + 0.02);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+    oscillator.connect(volume);
+    volume.connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.27);
+    oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
+  }
+}
+soundEnabled.addEventListener('change', () => {
+  saveData({ sound: soundEnabled.checked });
+  byId('sound-status').textContent = '';
+  if (soundEnabled.checked) void prepareAudio();
+});
+byId('sound-test').addEventListener('click', async () => {
+  if (!soundEnabled.checked) {
+    byId('sound-status').textContent = 'Ative o aviso sonoro para testar.';
+    return;
+  }
+  if (await prepareAudio()) {
+    playAlarm();
+    byId('sound-status').textContent = 'Som de teste reproduzido.';
+  }
+});
+
+function makeTimer(container, label) {
+  const display = container.querySelector('.timer');
+  const meter = container.querySelector('.timer-meter');
+  const toggle = container.querySelector('.toggle');
+  const reset = container.querySelector('.reset');
+  const status = container.querySelector('.status');
+  let duration = 0;
+  let remaining = 0;
+  let deadline = null;
+  let interval = null;
+
+  function render() {
+    const seconds = Math.ceil(remaining / 1000);
+    const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+    display.textContent = minutes + ':' + String(seconds % 60).padStart(2, '0');
+    toggle.textContent = deadline !== null ? 'Pausar' : remaining < duration && remaining > 0 ? 'Retomar' : 'Iniciar';
+    meter.value = duration ? 1 - remaining / duration : 0;
+    container.dataset.state = deadline !== null ? 'running' : duration && remaining === 0 ? 'done' : 'idle';
+    toggle.disabled = remaining === 0;
+    reset.disabled = remaining === duration && deadline === null;
+  }
+
+  function stop() {
+    clearInterval(interval);
+    interval = null;
+    deadline = null;
+  }
+
+  function tick() {
+    if (deadline === null) return;
+    remaining = Math.max(0, deadline - Date.now());
+    if (remaining === 0) {
+      stop();
+      status.textContent = 'Tempo de ' + label + ' encerrado.';
+      playAlarm();
+    }
+    render();
+  }
+
+  function setDuration(seconds) {
+    stop();
+    duration = seconds * 1000;
+    remaining = duration;
+    status.textContent = '';
+    render();
+  }
+
+  toggle.addEventListener('click', () => {
+    if (container.hidden || duration === 0) return;
+    if (deadline !== null) {
+      tick();
+      if (remaining > 0) {
+        stop();
+        status.textContent = 'Cronômetro pausado.';
+      }
+    } else if (remaining > 0) {
+      void prepareAudio();
+      deadline = Date.now() + remaining;
+      interval = setInterval(tick, 200);
+      status.textContent = 'Cronômetro em andamento.';
+    }
+    render();
+  });
+  reset.addEventListener('click', () => setDuration(duration / 1000));
+  document.addEventListener('visibilitychange', tick);
+  return { setDuration };
+}
+
+const washControls = byId('wash-controls');
+const cureControls = byId('cure-controls');
+const washTimer = makeTimer(washControls, 'lavagem');
+const cureTimer = makeTimer(cureControls, 'pós-cura');
+
+function updateChecklist() {
+  const completed = checks.filter(check => check.checked).length;
+  byId('count').textContent = completed + ' de ' + checks.length + ' etapas concluídas';
+  byId('progress').value = completed;
+}
+
+function clearChecklist() {
+  checks.forEach(check => { check.checked = false; });
+  updateChecklist();
+}
+
+
+const parameterLibrary = {"printers":[["mini8ks","Phrozen Sonic Mini 8K S"],["mini8k","Phrozen Sonic Mini 8K"],["mini4k","Phrozen Sonic Mini 4K"],["m7pro","Anycubic Photon Mono M7 Pro"],["m5s","Anycubic Photon Mono M5s"],["m5spro","Anycubic Photon Mono M5S Pro"],["mono4k","Anycubic Photon Mono 4K"],["m3","Anycubic Photon Mono M3"],["mars5","Elegoo Mars 5 Ultra"],["saturn4","Elegoo Saturn 4 Ultra"],["mars4","Elegoo Mars 4 Ultra"],["mars3","Elegoo Mars 3"],["halotone","Creality Halot One"],["halotsky","Creality Halot Sky"],["hunter","FlashForge Hunter"]],"data":{"diamond":{"mini8k":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","4.5 seg (±0,5s)"],["Tempo de Exposição Base (s)","40 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/phrozen-sonic-mini-8k/makertech-bio-crown-diamond","kind":"maker"},"m7pro":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3 seg (±0,5)"],["Tempo de Exposição Base (s)","80 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m7-pro/makertech-bio-crown-diamond","kind":"maker"},"m5spro":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","4,7 seg (±0,5)"],["Tempo de Exposição Base (s)","30 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m5s-pro/makertech-bio-crown-diamond","kind":"maker"},"mono4k":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3,3 seg (±0,5)"],["Tempo de Exposição Base (s)","60 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-4k/makertech-bio-crown-diamond","kind":"maker"},"m3":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","6,5 seg (±0,5)"],["Tempo de Exposição Base (s)","60 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m3/makertech-bio-crown-diamond","kind":"maker"},"mars5":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3,5 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-5-ultra/makertech-bio-crown-diamond","kind":"maker"},"saturn4":{"rows":[["Altura da Camada","0.05"],["Camadas de Base","8"],["Tempo Exposição","3.5 seg (±0,5)"],["Tempo Exposição Base","50 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-saturn-4-ultra/makertech-bio-crown-diamond","kind":"maker"},"mars4":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3,5 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-4-ultra-9k/makertech-bio-crown-diamond","kind":"maker"},"mars3":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","5,5 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-3/makertech-bio-crown-diamond","kind":"maker"},"halotone":{"rows":[["Exposição Inicial (s)","70"],["Tempo de Exposição (s)","6s (±0,5s)"],["Velocidade do Motor (mm/s)","3"],["Atraso com Luz Apagada (s)","1"],["Altura Ascendente (mm)","8"],["Camadas de Exposição Inferior","8"]],"url":"https://seletor.makertechlabs.com.br/parametros/creality-halot-one/makertech-bio-crown-diamond","kind":"maker"},"halotsky":{"rows":[["Altura da Camada (mm)","0.05"],["Altura Ascendente (mm)","6"],["Velocidade do Motor (mm/s)","8"],["Atraso com Luz Apagada (s)","1"],["Exposição Inicial (s)","60"],["Camadas de Exposição Inferior","6"],["Tempo de Exposição","3,5 seg (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/creality-halot-sky/makertech-bio-crown-diamond","kind":"maker"},"hunter":{"rows":[["Altura da Camada (mm)","0.05 mm"],["Tempo de Cura (s)","5 seg (±0,5)"],["Tempo de Cura nas Camadas de Aderência (s)","20,0 seg"],["Camadas de Transição","8"],["Intensidade de Luz","100%"]],"url":"https://seletor.makertechlabs.com.br/parametros/flashforge-hunter/makertech-bio-crown-diamond","kind":"maker"}},"model":{"mini4k":{"rows":[["Altura de Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição de Base (s)","80"],["Tempo de Exposição (s)","3,5 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/phrozen-sonic-mini-4k/model-lcd-1794329725859","kind":"maker"},"mono4k":{"rows":[["Altura de Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição de Base (s)","60"],["Tempo de Exposição (s)","2 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-4k/model-lcd-1794329725859","kind":"maker"},"m3":{"rows":[["Altura de Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição de Base (s)","30"],["Tempo de Exposição (s)","3 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m3/model-lcd-1794329725859","kind":"maker"},"mars4":{"rows":[["Altura de Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição de Base (s)","40"],["Tempo de Exposição (s)","1,5 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-4-ultra-9k/model-lcd-1794329725859","kind":"maker"},"mars3":{"rows":[["Altura de Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição de Base (s)","25"],["Tempo de Exposição (s)","2,5 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-3/model-lcd-1794329725859","kind":"maker"},"halotone":{"rows":[["Layer Height (mm)","0.05"],["Bottom Layers","8"],["Bottom Exposure Time (s)","70"],["Exposure Time (s)","4 s (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/creality-halot-one/model-lcd-1794329725859","kind":"maker"}},"splint":{"mini4k":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","5 seg (±0,5)"],["Tempo de Exposição Base (s)","80 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/phrozen-sonic-mini-4k/makertech-bio-splint","kind":"maker"},"m7pro":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","2,6 seg (±0,5)"],["Tempo de Exposição Base (s)","40 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m7-pro/makertech-bio-splint","kind":"maker"},"m5spro":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3,5 seg (±0,5)"],["Tempo de Exposição Base (s)","30 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m5s-pro/makertech-bio-splint","kind":"maker"},"mono4k":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","4 seg (±0,5)"],["Tempo de Exposição Base (s)","60 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-4k/makertech-bio-splint","kind":"maker"},"m3":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3,5 seg (±0,5)"],["Tempo de Exposição Base (s)","30 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/anycubic-photon-mono-m3/makertech-bio-splint","kind":"maker"},"mars5":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","4,5 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-5-ultra/makertech-bio-splint","kind":"maker"},"saturn4":{"rows":[["Altura da Camada","0.05"],["Camadas de Base","8"],["Tempo Exposição","3,6 seg (±0,5)"],["Tempo Exposição Base","35 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-saturn-4-ultra/makertech-bio-splint","kind":"maker"},"mars4":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","3 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-4-ultra-9k/makertech-bio-splint","kind":"maker"},"mars3":{"rows":[["Altura da Camada (mm)","0.05"],["Camadas de Base","8"],["Tempo de Exposição (s)","4,5 seg (±0,5)"],["Tempo de Exposição Base (s)","25 seg"]],"url":"https://seletor.makertechlabs.com.br/parametros/elegoo-mars-3/makertech-bio-splint","kind":"maker"},"halotone":{"rows":[["Exposição Inicial (s)","70"],["Tempo de Exposição (s)","6s (±0,5s)"],["Velocidade do Motor (mm/s)","3"],["Atraso com Luz Apagada (s)","1"],["Altura Ascendente (mm)","8"],["Camadas de Exposição Inferior","8"]],"url":"https://seletor.makertechlabs.com.br/parametros/creality-halot-one/makertech-bio-splint","kind":"maker"},"halotsky":{"rows":[["Altura da Camada (mm)","0.05"],["Altura Ascendente (mm)","6"],["Velocidade do Motor (mm/s)","8"],["Atraso com Luz Apagada (s)","1"],["Exposição Inicial (s)","60"],["Camadas de Exposição Inferior","6"],["Tempo de Exposição","4 seg (±0,5)"]],"url":"https://seletor.makertechlabs.com.br/parametros/creality-halot-sky/makertech-bio-splint","kind":"maker"},"hunter":{"rows":[["Altura da Camada (mm)","0.05 mm"],["Tempo de Cura (s)","4,2 seg (±0,5)"],["Tempo de Cura nas Camadas de Aderência (s)","10,0 seg"],["Camadas de Transição","08"],["Intensidade de Luz","40%"]],"url":"https://seletor.makertechlabs.com.br/parametros/flashforge-hunter/makertech-bio-splint","kind":"maker"}},"mt":{"mini8ks":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,2"],["Exposição de base (s)","25"],["Camadas de transição","6"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mini8k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,2"],["Exposição de base (s)","25"],["Camadas de transição","6"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mini4k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","–"],["Exposição de base (s)","–"],["Camadas de transição","–"],["Intensidade de luz (%)","–"],["Ajuste X (%)","–"],["Ajuste Y (%)","–"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"m7pro":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,5"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"m5s":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,8"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mono4k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,8"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mars5":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","3,9"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"saturn4":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","3,8"],["Exposição de base (s)","20"],["Camadas de transição","8"],["(EN) Light Intensity (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mars4":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","3,7"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"hunter":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,6"],["Exposição de base (s)","25"],["Camadas de transição","8"],["Intensidade de luz (%)","100"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"}},"lt":{"mini8ks":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,5"],["Exposição de base (s)","25"],["Camadas de transição","6"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mini8k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,5"],["Exposição de base (s)","25"],["Camadas de transição","6"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mini4k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,7"],["Exposição de base (s)","25"],["Camadas de transição","6"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"m7pro":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,7"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"m5s":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,9"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mono4k":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","5,0"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mars5":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,3"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"saturn4":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,1"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"mars4":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","3,9"],["Exposição de base (s)","20"],["Camadas de transição","8"],["Intensidade de luz (%)","–"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"},"hunter":{"rows":[["Altura da camada (mm)","0,1"],["Exposição normal (s)","4,8"],["Exposição de base (s)","25"],["Camadas de transição","8"],["Intensidade de luz (%)","100"],["Ajuste X (%)","100"],["Ajuste Y (%)","100"],["Compensação externa (mm)","0,00"]],"url":"https://fgmdentalgroup.com/intl/voxelprint-technical-page/","kind":"fgm"}}}};
+const printer = byId('printer');
+function renderParameters() {
+  const profiles = parameterLibrary.data[resin.value];
+  const selected = printer.value || 'mini8ks';
+  const groups = new Map();
+  parameterLibrary.printers.forEach(([id, name]) => {
+    const brand = name.split(' ')[0];
+    if (!groups.has(brand)) {
+      const group = document.createElement('optgroup');
+      group.label = brand;
+      groups.set(brand, group);
+    }
+    const fallback = id === 'mini8ks' && !profiles[id] && profiles.mini8k;
+    const suffix = fallback ? ' *' : profiles[id] ? ' · perfil disponível' : ' · a confirmar';
+    groups.get(brand).append(new Option(name + suffix, id));
+  });
+  printer.replaceChildren(...groups.values());
+  printer.value = selected;
+  const name = parameterLibrary.printers.find(([id]) => id === printer.value)[1];
+  const adapted = printer.value === 'mini8ks' && !profiles.mini8ks && Boolean(profiles.mini8k);
+  const record = adapted ? profiles.mini8k : profiles[printer.value];
+  byId('param-adapted').hidden = !adapted;
+  const resinName = resin.selectedOptions[0].textContent;
+  byId('param-pair').textContent = resinName + ' · ' + name;
+  byId('param-status').textContent = adapted ? 'Perfil de referência *' : record ? 'Perfil publicado' : 'Perfil a confirmar';
+  byId('param-status').classList.toggle('pending', !record || adapted);
+  byId('param-empty').hidden = Boolean(record);
+  byId('param-content').hidden = !record;
+  byId('param-summary').replaceChildren();
+  byId('param-rows').replaceChildren();
+  const isFgm = ['mt','lt'].includes(resin.value);
+  byId('param-source').href = record?.url || (isFgm ? 'https://fgmdentalgroup.com/intl/voxelprint-technical-page/' : 'https://seletor.makertechlabs.com.br/');
+  byId('param-caption').textContent = name;
+  byId('param-scope').textContent = isFgm
+    ? 'Perfil por translucidez. Confirme a aplicação à cor B1 ou B2.'
+    : resin.value === 'model'
+      ? 'Perfil Model LCD. Confirme a aplicação à versão Bege.'
+      : 'Confirme cor e lote antes de aplicar o perfil.';
+  loadCustomAdjustments();
+  if (!record) return;
+  const displayValue = value => value === '–' || value === '-' ? 'Não informado' : value;
+  record.rows.forEach(([label, value]) => {
+    const row = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = label;
+    const cell = document.createElement('td');
+    cell.textContent = displayValue(value);
+    row.append(heading, cell);
+    byId('param-rows').append(row);
+  });
+  const keyRows = [
+    ['Altura da camada', row => /altura|layer height|espessura/i.test(row[0])],
+    ['Exposição normal', row => /exposi/i.test(row[0]) && !/base|inicial/i.test(row[0])],
+    ['Exposição de base', row => /exposi/i.test(row[0]) && /base|inicial/i.test(row[0])]
+  ];
+  keyRows.forEach(([label, match]) => {
+    const row = record.rows.find(match);
+    const stat = document.createElement('div');
+    stat.className = 'param-stat';
+    const title = document.createElement('p');
+    title.textContent = label;
+    const value = document.createElement('strong');
+    const unit = row?.[0].includes('(mm)') ? ' mm' : row?.[0].includes('(s)') && !/s|seg/i.test(row[1]) ? ' s' : '';
+    value.textContent = row ? displayValue(row[1]) + unit : 'Não informado';
+    stat.append(title, value);
+    byId('param-summary').append(stat);
+  });
+}
+
+const customFields = ['layer', 'exposure', 'base', 'layers', 'note'];
+function adjustmentKey() {
+  return resin.value + ':' + printer.value;
+}
+function loadCustomAdjustments() {
+  const saved = readSaved().adjustments?.[adjustmentKey()];
+  customFields.forEach(field => {
+    const value = saved?.[field];
+    byId('custom-' + field).value = typeof value === 'string' ? value : '';
+  });
+  byId('custom-indicator').textContent = saved ? '· salvos' : '';
+  byId('custom-status').textContent = '';
+  byId('custom-details').open = false;
+}
+byId('custom-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const entry = Object.fromEntries(customFields.map(field => [field, byId('custom-' + field).value.trim()]));
+  if (!Object.values(entry).some(Boolean)) {
+    byId('custom-status').textContent = 'Preencha um ajuste ou observação.';
+    return;
+  }
+  const adjustments = { ...readSaved().adjustments, [adjustmentKey()]: entry };
+  if (saveData({ adjustments })) {
+    byId('custom-indicator').textContent = '· salvos';
+    byId('custom-status').textContent = 'Ajustes salvos para esta resina e impressora.';
+  } else {
+    byId('custom-status').textContent = 'Não foi possível salvar. Mantenha uma cópia dos seus ajustes.';
+  }
+});
+byId('custom-remove').addEventListener('click', () => {
+  const adjustments = { ...readSaved().adjustments };
+  delete adjustments[adjustmentKey()];
+  if (saveData({ adjustments })) {
+    loadCustomAdjustments();
+    byId('custom-details').open = true;
+    byId('custom-status').textContent = 'Ajustes apagados.';
+  }
+});
+function rememberSelection() {
+  saveData({ resin: resin.value, printer: printer.value });
+}
+const savedSelection = readSaved();
+if (Object.hasOwn(protocols, savedSelection.resin)) resin.value = savedSelection.resin;
+if (parameterLibrary.printers.some(([id]) => id === savedSelection.printer)) {
+  printer.append(new Option('', savedSelection.printer));
+  printer.value = savedSelection.printer;
+}
+printer.addEventListener('change', () => {
+  renderParameters();
+  rememberSelection();
+});
+
+function loadProtocol() {
+  renderParameters();
+  const protocol = protocols[resin.value];
+  const validated = Boolean(protocol.cureSeconds);
+  byId('prep-temp').textContent = protocol.prepTemp;
+  byId('prep-temp-info').textContent = protocol.prepTempInfo;
+  byId('prep-time').textContent = 'Tempo não especificado';
+  byId('prep-quick').textContent = ['mt', 'lt'].includes(resin.value)
+    ? 'Agite por pelo menos 5 min antes do uso.'
+    : resin.value === 'model'
+      ? 'Confirme temperatura e preparo com a Makertech.'
+      : 'Confira a temperatura da resina antes de imprimir.';
+  byId('prep-time-info').textContent = protocol.prepTimeInfo;
+  byId('prep-mix').textContent = protocol.prepMix;
+  byId('prep-source').href = protocol.prepSource;
+  byId('prep-source').textContent = protocol.prepSourceLabel;
+  const options = protocol.washOptions;
+  byId('wash-time').textContent = protocol.washTime;
+  byId('wash-info').textContent = protocol.washInfo;
+  byId('dry-time').textContent = protocol.dryTime;
+  byId('dry-info').textContent = protocol.dryInfo;
+  byId('cure-time').textContent = protocol.cureTime;
+  byId('cure-info').textContent = protocol.cureInfo;
+  byId('validation').textContent = validated ? 'Pós-cura validada pela FGM' : 'Pós-cura na Anycubic a confirmar';
+  byId('validation').classList.toggle('pending', !validated);
+  byId('cure-warning').hidden = validated;
+  cureControls.hidden = !validated;
+  washDuration.replaceChildren(...options.map(seconds =>
+    new Option(seconds / 60 + ' min', seconds)
+  ));
+  washDuration.hidden = options.length < 2;
+  washTimer.setDuration(options[0]);
+  cureTimer.setDuration(protocol.cureSeconds ?? 0);
+  byId('dry-check').textContent = validated ? 'Peça seca + 10 min de repouso' : 'Peça completamente seca';
+  byId('cure-check').textContent = validated ? 'Pós-cura conforme protocolo FGM' : 'Protocolo confirmado e pós-cura concluída';
+  clearChecklist();
+}
+
+const protocolGrid = document.querySelector('.grid');
+let protocolAnimation;
+resin.addEventListener('change', () => {
+  loadProtocol();
+  rememberSelection();
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    protocolAnimation?.cancel();
+    protocolAnimation = protocolGrid.animate(
+      [{ opacity: .65, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 240, easing: 'ease-out' }
+    );
+  }
+});
+washDuration.addEventListener('change', () => washTimer.setDuration(Number(washDuration.value)));
+checks.forEach(check => check.addEventListener('change', updateChecklist));
+byId('new').addEventListener('click', () => {
+  washTimer.setDuration(Number(washDuration.value));
+  cureTimer.setDuration(protocols[resin.value].cureSeconds ?? 0);
+  clearChecklist();
+});
+
+const theme = byId('theme');
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') === 'false'));
+
+const aboutDialog = byId('about-dialog');
+byId('about-open').addEventListener('click', () => {
+  aboutDialog.showModal();
+  document.body.classList.add('modal-open');
+});
+byId('about-close').addEventListener('click', () => aboutDialog.close());
+aboutDialog.addEventListener('close', () => {
+  if (!byId('source-dialog').open) document.body.classList.remove('modal-open');
+});
+
+const sourceDialog = byId('source-dialog');
+const sourceFrame = byId('source-frame');
+const sourceFallback = byId('source-fallback');
+byId('source-close').addEventListener('click', () => sourceDialog.close());
+sourceDialog.addEventListener('close', () => {
+  sourceFrame.removeAttribute('src');
+  if (!aboutDialog.open) document.body.classList.remove('modal-open');
+});
+sourceDialog.addEventListener('click', event => {
+  if (event.target !== sourceDialog) return;
+  const rect = sourceDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) sourceDialog.close();
+});
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || link.hasAttribute('data-external-tab') || event.defaultPrevented ||
+      event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  if (!['https:', 'http:'].includes(url.protocol)) return;
+  event.preventDefault();
+  byId('source-title').textContent = link.textContent.trim() || 'Fonte do fabricante';
+  sourceFallback.href = url.href;
+  sourceFrame.src = url.href;
+  sourceDialog.showModal();
+  document.body.classList.add('modal-open');
+});
+
+loadProtocol();
+</script>
+</body>
+</html>

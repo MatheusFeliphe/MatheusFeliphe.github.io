@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script src="senha.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6577">
+<title>Esterilização e Moldagem · Guia de bancada</title>
+<meta name="author" content="Matheus Melo">
+<meta name="copyright" content="© 2026 Matheus Melo. Todos os direitos reservados.">
+<meta name="robots" content="noindex, noarchive, nosnippet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f6577%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2233%22 font-weight=%22800%22 fill=%22white%22%3EMM%3C/text%3E%3C/svg%3E">
+<!--
+Guia de Esterilização e Moldagem
+Desenvolvido por Matheus Melo · Instagram @dr.matheus.melo
+© 2026 Matheus Melo. Todos os direitos reservados.
+Uso pessoal permitido. Para redistribuir, modificar ou comercializar este guia,
+solicite autorização de Matheus Melo. Preserve os créditos e as fontes dos fabricantes.
+-->
+<style>
+:root {
+  color-scheme:light; --bg:#f2f7f8; --paper:#fff; --ink:#15303a; --muted:#4f6670;
+  --line:#d6e4e8; --accent:#0f6577; --soft:#e2f0f3; --warn:#744411; --warn-bg:#fff1d9;
+  --red:#7b302b; --red-bg:#fff0ed; --glow:#d8eef3; --blue:#dcebf7; --sand:#f3ecdd; --art-line:#3f7f92;
+}
+:root[data-theme=dark] {
+  color-scheme:dark; --bg:#0f1c21; --paper:#16262c; --ink:#e8f4f6; --muted:#a9c2ca;
+  --line:#2f4850; --accent:#8fd3e0; --soft:#1f3a42; --warn:#ffce8f; --warn-bg:#3b2d20;
+  --red:#ffb4a8; --red-bg:#3d2322; --glow:#16323a; --blue:#1d3346; --sand:#352f24; --art-line:#8fc6d6;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:72px; scroll-behavior:smooth }
+body { margin:0; background:radial-gradient(ellipse at 75% 0,var(--glow),transparent 55%) var(--bg); color:var(--ink); font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif }
+main,.top { max-width:1160px; margin:auto; padding-inline:clamp(16px,4vw,40px) }
+main { padding-bottom:env(safe-area-inset-bottom,0px) }
+header { border-bottom:1px solid var(--line) }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:68px }
+.brand { display:flex; align-items:center; gap:10px; font-weight:750 }
+.brand svg { background:var(--accent); color:var(--paper); padding:6px; border-radius:10px; flex-shrink:0 }
+h1,h2,h3,p { margin:0 }
+h1 { font:normal clamp(2.3rem,5vw,4rem)/.99 Georgia,serif; letter-spacing:-.055em }
+.intro { padding-block:26px 18px }
+.intro p { color:var(--muted); margin-top:14px }
+.jump { position:sticky; top:0; z-index:10; display:flex; gap:8px; overflow-x:auto; padding:10px 0; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(10px); scrollbar-width:none }
+.jump::-webkit-scrollbar { display:none }
+.jump a { flex:none; text-decoration:none; color:var(--ink); border:1px solid var(--line); background:var(--paper); border-radius:100px; padding:8px 14px; font-weight:650; font-size:.92rem; min-height:40px; display:flex; align-items:center }
+.jump a:hover { background:var(--soft); color:var(--accent) }
+.panel { border:1px solid var(--line); background:var(--paper); border-radius:18px; padding:20px; margin-top:18px; min-width:0 }
+.module-title { display:flex; align-items:center; gap:12px; margin:34px 0 0 }
+.module-title svg { width:42px; height:42px; flex:none; color:var(--accent); background:var(--soft); border-radius:12px; padding:8px }
+.module-title h2 { font:normal clamp(1.7rem,3.4vw,2.3rem)/1.05 Georgia,serif; letter-spacing:-.04em }
+.module-title p { color:var(--muted); font-size:.9rem; margin-top:3px }
+.panel h3 { font-size:1.18rem; letter-spacing:-.02em }
+.selection { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:end }
+.selection label { display:block; font-weight:700; margin-bottom:5px }
+select,button { font:inherit; color:inherit; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:7px 12px; max-width:100% }
+.selection select { width:100% }
+button { cursor:pointer; font-weight:650 }
+button:hover:not(:disabled) { background:var(--soft) }
+button:disabled { opacity:.57; cursor:default }
+button.primary { background:var(--accent); color:var(--paper); border-color:var(--accent) }
+button.primary:hover:not(:disabled) { filter:brightness(.88); background:var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.badge { display:inline-block; justify-self:end; padding:7px 12px; border-radius:100px; color:var(--accent); background:var(--soft); font-size:.86rem; font-weight:700 }
+.pending { color:var(--warn); background:var(--warn-bg) }
+.alert { color:var(--red); background:var(--red-bg) }
+.notice { padding:12px 14px; border-radius:10px; font-size:.92rem; margin-top:14px }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:16px }
+.stat { padding:14px; border-radius:12px; background:var(--soft); min-width:0 }
+.stat p { font-size:.84rem; color:var(--muted) }
+.stat strong { display:block; font-size:1.2rem; margin-top:4px; overflow-wrap:anywhere }
+.stat small { display:block; color:var(--muted); font-size:.8rem; margin-top:3px }
+.stat.mine { background:var(--sand) }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:18px }
+.box { border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0 }
+.box h3 { margin-bottom:10px }
+.calc-row { display:flex; flex-wrap:wrap; gap:12px; align-items:end }
+.calc-row label { font-size:.9rem; font-weight:650 }
+.calc-row input { display:block; width:130px; min-height:44px; margin-top:5px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); font:inherit; font-size:1.1rem }
+.calc-out { margin-top:12px; display:grid; gap:8px }
+.calc-out div { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:10px; background:var(--soft) }
+.calc-out div.mine { background:var(--sand) }
+.calc-out strong { font-size:1.15rem; white-space:nowrap }
+.timer-line,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px }
+.timer-line { justify-content:space-between; margin-bottom:7px }
+.timer { font:700 2.1rem/1.2 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+.controls[data-state="running"] .timer { color:var(--accent) }
+.controls[data-state="done"] .status { color:var(--accent); font-weight:700 }
+.timer-meter { display:block; width:100%; height:8px; accent-color:var(--accent); margin:4px 0 10px }
+.status { min-height:1.4em; color:var(--muted); font-size:.86rem; margin-top:8px }
+.steps { padding-left:22px; margin:10px 0 0; color:var(--muted) }
+.steps li { margin-bottom:7px }
+.steps strong { color:var(--ink) }
+.table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.93rem; table-layout:fixed }
+.table th,.table td { text-align:left; border-bottom:1px solid var(--line); padding:9px 4px; vertical-align:top; overflow-wrap:anywhere }
+.table th { font-weight:600; width:52% }
+.table td.mine-cell { color:var(--warn) }
+details { margin-top:12px }
+summary { cursor:pointer; font-weight:700; color:var(--ink); min-height:44px; padding-block:10px }
+.note { color:var(--muted); font-size:.9rem; margin-top:10px }
+a { color:var(--accent) }
+p,a,th,td,li { overflow-wrap:anywhere }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px }
+.checks label { display:flex; gap:9px; align-items:flex-start; padding:9px; min-height:44px; background:var(--soft); border-radius:8px; cursor:pointer }
+input[type=checkbox] { width:18px; height:18px; flex:none; accent-color:var(--accent); margin:3px 0 0 }
+.check-head { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center }
+.check-head p { color:var(--muted); font-size:.9rem }
+progress.bar { width:100%; height:8px; accent-color:var(--accent); margin:10px 0 0 }
+.custom-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px }
+.custom-fields label { display:block; font-size:.9rem }
+.custom-fields input,.custom-fields textarea { display:block; width:100%; min-height:44px; margin:5px 0 0; padding:9px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font:inherit }
+.custom-fields .wide { grid-column:1/-1 }
+.custom-fields textarea { resize:vertical }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px }
+.tags span { padding:5px 10px; border-radius:100px; background:var(--soft); font-size:.85rem; color:var(--muted) }
+.mixer-art { width:100%; max-width:260px; height:auto; color:var(--ink) }
+.sound-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px }
+.sound-controls label { display:flex; align-items:center; gap:7px }
+footer { margin:26px 0 34px; color:var(--muted); font-size:.9rem }
+footer ul { padding-left:20px }
+footer li { margin-bottom:5px }
+.credits { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:18px; margin-top:18px; border-top:1px solid var(--line) }
+.credits strong { color:var(--ink) }
+.credits p + p { margin-top:5px }
+.source-dialog { width:min(1100px,96vw); height:90dvh; max-height:94dvh; max-width:96vw; padding:0; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.source-dialog::backdrop { background:#0b1a1f99; backdrop-filter:blur(5px) }
+.source-shell { display:flex; flex-direction:column; height:100% }
+.source-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line) }
+.source-toolbar h2 { font-size:1.05rem; min-width:0; overflow-wrap:anywhere }
+.source-toolbar button { flex-shrink:0 }
+.source-help { padding:10px 16px; background:var(--soft); font-size:.85rem; color:var(--muted) }
+#source-frame { display:block; border:0; width:100%; flex:1; min-height:0; background:#fff }
+.about-dialog { width:min(580px,94vw); height:auto; max-height:90dvh }
+.about-dialog[open] { display:flex; flex-direction:column }
+.about-body { padding:20px; overflow-y:auto }
+.about-body p + p { margin-top:14px }
+body.modal-open { overflow:hidden }
+button,select,input,textarea,summary { touch-action:manipulation }
+@media (prefers-reduced-motion:no-preference) {
+  button,.panel { transition:background-color .2s,border-color .2s }
+  .controls[data-state="done"] .timer { animation:timer-done .45s ease-out }
+  .spin { transform-origin:130px 86px; animation:spin 1.6s linear infinite; animation-play-state:paused }
+  .controls[data-state="running"] ~ * .spin,.mixer-running .spin { animation-play-state:running }
+  .source-dialog[open] { animation:dialog-in .2s ease-out }
+}
+@keyframes timer-done { 50% { transform:scale(1.12) } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes dialog-in { from { opacity:0; transform:translateY(12px) scale(.98) } to { opacity:1; transform:none } }
+@media(max-width:860px) { .stats { grid-template-columns:1fr 1fr } .two { grid-template-columns:1fr } }
+@media(pointer:coarse) {
+  button,select { min-height:48px }
+  .checks label { min-height:48px; align-items:center }
+  input[type=checkbox] { width:22px; height:22px }
+}
+@media(max-width:570px) {
+  main,.top { padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)) }
+  .top { min-height:60px }
+  .brand { font-size:.9rem; gap:7px }
+  .brand svg { width:28px; height:28px }
+  #theme { font-size:.875rem; padding-inline:9px }
+  .intro { padding-block:20px 12px }
+  .intro p { font-size:.88rem }
+  .panel { padding:14px; border-radius:14px; margin-top:14px }
+  .selection,.checks,.custom-fields { grid-template-columns:1fr }
+  .badge { justify-self:start; border-radius:10px; font-size:.82rem }
+  .stats { gap:7px }
+  .stat { padding:10px 12px }
+  .stat strong { font-size:1.05rem }
+  select,input,textarea { font-size:16px }
+  .box { padding:13px }
+  .actions button { flex:1; min-height:48px }
+  .timer { font-size:2.3rem }
+  .source-dialog { width:100%; max-width:100%; height:100dvh; max-height:100dvh; margin:0; border:0; border-radius:0 }
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2-6 5.2 0 2.3.9 3.3 1.4 6.2.4 2.6.8 6.6 2.1 6.6 1.4 0 1.2-4.6 2.5-4.6s1.1 4.6 2.5 4.6c1.3 0 1.7-4 2.1-6.6.5-2.9 1.4-3.9 1.4-6.2C18 5 15.5 3 12 3Z"/></svg>Esterilização e Moldagem</div>
+  <button id="theme" type="button" aria-pressed="false">Tema escuro</button>
+</div></header>
+
+<main>
+  <div class="intro">
+    <h1>Esterilização e moldagem</h1>
+    <p>Autoclave Cristófoli Vitale 21 L · Espatuladora VRC Mix Vaccum · Alginatos, gessos e silicones</p>
+  </div>
+  <noscript><p class="notice pending">Ative o JavaScript no navegador para usar as fichas, calculadoras e cronômetros.</p></noscript>
+
+  <nav class="jump" aria-label="Módulos do guia">
+    <a href="#autoclave">Autoclave</a>
+    <a href="#alginatos">Alginatos</a>
+    <a href="#gessos">Gessos</a>
+    <a href="#espatuladora">Espatuladora</a>
+    <a href="#silicones">Silicones</a>
+  </nav>
+
+  <!-- ======================= AUTOCLAVE ======================= -->
+  <section id="autoclave" aria-labelledby="ac-title">
+    <div class="module-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="11" cy="12" r="5"/><path d="M18 8v.01M18 12v.01M18 16v.01"/></svg>
+      <div><h2 id="ac-title">Autoclave Vitale 21 L</h2><p>Cristófoli · Aço inox · Bivolt automático · Programa único</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="check-head">
+        <h3>Ciclo único</h3>
+        <span class="badge">Manual Rev. 8 · 2024</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><p>Esterilização</p><strong>16 min</strong><small>129–132 °C</small></div>
+        <div class="stat"><p>Pressão</p><strong>1,7–1,9 kgf/cm²</strong><small>167–186 kPa</small></div>
+        <div class="stat"><p>Secagem</p><strong>40 min</strong><small>Porta entreaberta · extra: 15 min</small></div>
+        <div class="stat"><p>Aquecimento</p><strong>10–60 min</strong><small>Varia com carga, rede e altitude</small></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><p>Carga máxima</p><strong>2,1 kg</strong><small>Instrumental embalado ou não</small></div>
+        <div class="stat"><p>Algodão e tecidos</p><strong>1,0 kg</strong><small>Peso máximo</small></div>
+        <div class="stat mine"><p>Água destilada</p><strong>250 ml</strong><small>Sua medida · confira a marca “Nível de Água”</small></div>
+        <div class="stat"><p>Novo ciclo</p><strong>15–20 min</strong><small>Resfriamento da câmara</small></div>
+      </div>
+      <p class="note">O guia rápido impresso no manual mostra pressão de 1,7–1,8 kgf/cm². A tabela 4, no corpo do manual, mostra 1,7–1,9 kgf/cm².</p>
+    </div>
+
+    <div class="two">
+      <div class="panel" style="margin-top:0">
+        <h3>Passo a passo</h3>
+        <ol class="steps">
+          <li><strong>Ligue</strong> na tecla liga/desliga: o logo acende e soam 3 bips. Um LED mostra a tensão (1,7 = 127 V · 1,8 = 220 V) e outro a capacidade (0,5 = 21 L).</li>
+          <li><strong>Água destilada</strong> com o copo que acompanha a autoclave, direto na câmara, até a marca “Nível de Água”. Repita antes de cada ciclo. <strong>Sua medida: 250 ml.</strong> O manual não informa volume em ml: se a água não chegar à marca, complete até ela.</li>
+          <li><strong>Carregue</strong> sem encostar nas paredes da câmara nem nas saídas de vapor. Use envelopes com o papel para cima e caixas totalmente perfuradas.</li>
+          <li><strong>Feche</strong> pressionando a porta contra a câmara e descendo o fecho até o fim do curso.</li>
+          <li><strong>Inicie</strong> na tecla iniciar (1 bip): aquecimento → 16 min de esterilização → despressurização.</li>
+          <li><strong>Entreabra a porta</strong> quando soarem 2 bips a cada 4 s, mantendo o fecho totalmente abaixado. É normal sair vapor.</li>
+          <li><strong>Fim:</strong> 5 bips e LED de fim de ciclo. Se precisar, use a secagem extra (15 min). Retire o material só depois de esfriar, com luvas térmicas.</li>
+          <li><strong>Desligue</strong> segurando a tecla liga/desliga por 2 s. Desconecte da tomada ao fim do dia.</li>
+        </ol>
+      </div>
+
+      <div class="panel" style="margin-top:0">
+        <h3>Acompanhar o ciclo</h3>
+        <p class="note" style="margin-top:4px">A autoclave controla o ciclo sozinha. Use o cronômetro para saber quando voltar à sala.</p>
+        <div id="ac-controls" class="controls" style="margin-top:12px">
+          <div class="timer-line">
+            <span class="timer" role="timer" aria-label="Tempo restante da etapa da autoclave"></span>
+            <select id="ac-step" aria-label="Etapa da autoclave">
+              <option value="960">Esterilização · 16 min</option>
+              <option value="2400">Secagem · 40 min</option>
+              <option value="900">Secagem extra · 15 min</option>
+              <option value="1200">Resfriamento · 20 min</option>
+            </select>
+          </div>
+          <progress class="timer-meter" value="0" max="1" aria-hidden="true"></progress>
+          <div class="actions">
+            <button type="button" class="primary toggle">Iniciar</button>
+            <button type="button" class="reset">Reiniciar</button>
+          </div>
+          <p class="status" role="status"></p>
+        </div>
+        <p class="note">Inicie a contagem de esterilização quando o LED Esterilizando começar a piscar, depois do aquecimento.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="check-head">
+        <div><h3>Checklist do ciclo</h3><p id="ac-count" role="status"></p></div>
+        <button type="button" id="ac-new">Novo ciclo</button>
+      </div>
+      <progress id="ac-progress" class="bar" value="0" max="6" aria-label="Etapas concluídas"></progress>
+      <div class="checks" id="ac-checks">
+        <label><input type="checkbox"><span>250 ml de água destilada (até a marca)</span></label>
+        <label><input type="checkbox"><span>Carga ≤ 2,1 kg e sem tocar a câmara</span></label>
+        <label><input type="checkbox"><span>Envelopes com o papel para cima</span></label>
+        <label><input type="checkbox"><span>Porta fechada até o fim do curso</span></label>
+        <label><input type="checkbox"><span>Porta entreaberta na secagem</span></label>
+        <label><input type="checkbox"><span>Integrador químico conferido</span></label>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="panel" style="margin-top:0">
+        <h3>Avisos e falhas</h3>
+        <table class="table">
+          <tbody>
+            <tr><th scope="row">Bips contínuos ao apertar iniciar</th><td>Porta mal fechada. Abra e feche novamente.</td></tr>
+            <tr><th scope="row">3 bips + LEDs Aquecendo, Cancelado e 7 primeiros da barra</th><td>Abra a porta e feche novamente.</td></tr>
+            <tr><th scope="row">2 bips contínuos, logo aceso (não é o 1º ciclo)</th><td>Câmara acima de 70 °C. Aguarde esfriar e tente de novo.</td></tr>
+            <tr><th scope="row">LED Cancelado + um LED da barra</th><td>Ciclo cancelado. O LED da barra indica o motivo: tensão incompatível, porta aberta, cancelado pelo usuário, tempo limite de aquecimento, subpressão, sobrepressão ou falta de energia. Confira a Tabela 5 do manual e pressione iniciar para voltar.</td></tr>
+            <tr><th scope="row">Bips intermitentes ao ligar na tomada, Cancelado piscando</th><td>Erro de inicialização (sensor). Chame a assistência técnica autorizada.</td></tr>
+            <tr><th scope="row">Mudou de local ou passou por manutenção</th><td>Refaça o ajuste automático de altitude com a câmara vazia (≈ 15 min).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Monitorização e manutenção</h3>
+        <table class="table">
+          <tbody>
+            <tr><th scope="row">Teste químico</th><td>Diariamente</td></tr>
+            <tr><th scope="row">Teste biológico</th><td>A cada 7 dias, no primeiro uso e após qualquer manutenção</td></tr>
+            <tr><th scope="row">Limpeza externa e do fecho</th><td>Pano com detergente neutro, depois álcool 70% ou ácido peracético 1%. O fecho, antes de cada retirada de material</td></tr>
+            <tr><th scope="row">Câmara e bandejas</th><td>Esponja macia não abrasiva, detergente neutro e água destilada. Finalize com álcool 70% ou ácido peracético 1%. <strong>Nunca use desincrustantes.</strong></td></tr>
+            <tr><th scope="row">Anel de vedação</th><td>Retire com a mão, limpe com pano sem fiapos com água ou álcool 70% e recoloque</td></tr>
+            <tr><th scope="row">Anual (assistência)</th><td>Anel, válvula de segurança, pasta térmica, trava da porta e mangueiras</td></tr>
+            <tr><th scope="row">A cada 10 anos</th><td>Troca da tampa e da câmara (vaso de pressão)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Desconecte da tomada antes de qualquer limpeza. A validação termométrica anual por laboratório capacitado é responsabilidade do proprietário (RDC 15).</p>
+      </div>
+    </div>
+    <p class="notice pending">Usar água não destilada pode obstruir válvulas e tubulação, manchar o instrumental e anular a garantia.</p>
+  </section>
+
+  <!-- ======================= ALGINATOS ======================= -->
+  <section id="alginatos" aria-labelledby="alg-title">
+    <div class="module-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c0 5 3.6 9 8 9s8-4 8-9"/><path d="M4 10c2-1.5 4-2 8-2s6 .5 8 2"/><path d="M9 13.5h6"/></svg>
+      <div><h2 id="alg-title">Alginatos</h2><p>Proporção pó/água, tempos e cuidados por marca</p></div>
+    </div>
+    <div class="material" data-cat="alg"></div>
+  </section>
+
+  <!-- ======================= GESSOS ======================= -->
+  <section id="gessos" aria-labelledby="ges-title">
+    <div class="module-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12M7 20l1.5-6h7L17 20"/><path d="M9.5 14c-.8-2.5-.4-5 2.5-9 2.9 4 3.3 6.5 2.5 9"/></svg>
+      <div><h2 id="ges-title">Gessos</h2><p>Tipos III e IV · Manipulação na espatuladora a vácuo</p></div>
+    </div>
+    <div class="material" data-cat="ges"></div>
+  </section>
+
+  <!-- ======================= ESPATULADORA ======================= -->
+  <section id="espatuladora" aria-labelledby="mix-title">
+    <div class="module-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="9" rx="2"/><path d="M9 12v3h6v-3M8 15h8l-1 6H9z"/><circle cx="15.5" cy="7.5" r="2"/></svg>
+      <div><h2 id="mix-title">Espatuladora VRC Mix Vaccum</h2><p>Versão sem painel digital · 400 RPM · Vacuômetro 0–30 polHg</p></div>
+    </div>
+    <div class="two">
+      <div class="panel" style="margin-top:0">
+        <h3>Como usar</h3>
+        <ol class="steps">
+          <li><strong>Superfícies limpas:</strong> a borda da caneca e o encaixe do aparelho precisam estar sem resíduos, senão o vácuo não se forma.</li>
+          <li><strong>Água primeiro, pó depois</strong>, na proporção da ficha do gesso.</li>
+          <li><strong>Pré-mistura manual breve</strong> com a espátula, até molhar todo o pó. A VRC orienta isso para a bomba não aspirar pó solto.</li>
+          <li><strong>Encaixe a caneca</strong> com o eixo superior dentro do encaixe do eixo do aparelho.</li>
+          <li><strong>Ligue e pressione a caneca</strong> contra o aparelho até o ponteiro chegar a <strong>−15 polHg</strong> (marca vermelha). A partir daí o vácuo segura a caneca sozinho. A caneca grande pede mais força.</li>
+          <li><strong>Marque o tempo</strong> pelo cronômetro da ficha do gesso, já que a sua versão não tem temporizador.</li>
+          <li><strong>Desligue, segure a caneca</strong> e mantenha apertado o botão de despressurização até o ponteiro voltar a 0. Ele só atua enquanto estiver pressionado.</li>
+          <li><strong>Vaze o gesso</strong> e lave caneca, espátula e filtro da cuba logo em seguida.</li>
+        </ol>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <svg class="mixer-art" id="mixer-art" role="img" aria-label="Espatuladora a vácuo com caneca acoplada e vacuômetro" viewBox="0 0 260 190" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="70" y="14" width="120" height="66" rx="12" fill="var(--soft)"/>
+          <circle cx="160" cy="46" r="17" fill="var(--paper)"/>
+          <path d="M160 46l-9-8" stroke="var(--art-line)"/>
+          <path d="M146 54a17 17 0 0 1 4-21" stroke="#c0392b" stroke-width="3"/>
+          <circle cx="96" cy="46" r="9" fill="var(--paper)"/>
+          <path d="M112 80v10h36V80"/>
+          <path d="M102 92h56l-6 76h-44z" fill="var(--paper)"/>
+          <g class="spin"><path d="M130 100v62M118 118l24 26M142 118l-24 26" stroke="var(--art-line)"/></g>
+          <path d="M108 150h44" stroke="#e6cf9b" stroke-width="10" opacity=".7"/>
+        </svg>
+        <h3 style="margin-top:12px">Cuidados</h3>
+        <ul class="steps">
+          <li>Limpe só com pano levemente úmido e sabão neutro. Não molhe a parte eletrônica.</li>
+          <li>Não use produtos químicos: eles ressecam as borrachas e o vácuo perde força.</li>
+          <li>Use apenas as canecas VRC (média e grande). Nada contra o eixo e nunca as mãos na região de vácuo.</li>
+          <li>O aparelho é 110 V ou 220 V e não é bivolt. Desligue da tomada em tempestades ou longos períodos sem uso.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="notice pending">O manual da VRC (2023) descreve a versão digital. O vacuômetro, a marca de −15 polHg e o botão de despressurização valem para as duas versões. Confira como a sua liga e desliga.</p>
+  </section>
+
+  <!-- ======================= SILICONES ======================= -->
+  <section id="silicones" aria-labelledby="sil-title">
+    <div class="module-title">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 9.5v5"/></svg>
+      <div><h2 id="sil-title">Silicones</h2><p>Adição (polivinilsiloxano) e condensação</p></div>
+    </div>
+    <div class="material" data-cat="sil"></div>
+    <p class="notice pending">Silicone de adição: luvas de látex e alguns resíduos (sulfato férrico, hemostáticos) podem inibir a presa. Manipule a massa densa sem luvas de látex ou com luvas vinílicas/nitrílicas compatíveis, conforme a bula.</p>
+  </section>
+
+  <div class="panel">
+    <div class="sound-controls" style="margin-top:0">
+      <label><input type="checkbox" id="sound-enabled" checked> Aviso sonoro ao terminar</label>
+      <button type="button" id="sound-test">Testar som</button>
+      <span class="status" id="sound-status" role="status" style="margin-top:0"></span>
+    </div>
+    <p class="note" id="storage-status" role="status" hidden></p>
+    <p class="note">Mantenha a página aberta durante a contagem. Os tempos são do fabricante a 23 °C. Água mais quente acelera a presa e água mais fria retarda.</p>
+  </div>
+
+  <footer>
+    <details>
+      <summary>Fontes</summary>
+      <ul id="sources-list">
+        <li><a href="https://cristofoli.com/wp-content/uploads/2025/06/Manual-Vitale-12-21-Portugues-Rev.8-2024-MPR.01958.pdf">Cristófoli · Manual Vitale 12/21, Rev. 8 (2024), MPR.01958</a></li>
+        <li><a href="https://cristofoli.com/produto/autoclave-vitale-21-litros/">Cristófoli · Ficha da Vitale 21 L</a></li>
+        <li><a href="https://cdn.dentalcremer.com.br/PDF/Manual-Espatulador-a-Vacuo-2023.pdf">VRC · Manual do Espatulador a Vácuo Mix Vaccum (2023)</a></li>
+      </ul>
+    </details>
+    <div class="credits">
+      <div>
+        <p><strong>Desenvolvido por Matheus Melo</strong> · <a href="https://www.instagram.com/dr.matheus.melo/">@dr.matheus.melo</a></p>
+        <p>© 2026 Matheus Melo. Todos os direitos reservados.</p>
+      </div>
+      <button id="about-open" type="button">Sobre o guia e uso</button>
+    </div>
+  </footer>
+</main>
+
+<template id="material-template">
+  <div class="panel">
+    <div class="selection">
+      <div><label class="m-label"></label><select class="m-select"></select></div>
+      <span class="badge m-badge" role="status"></span>
+    </div>
+    <p class="notice m-alert" hidden></p>
+    <div class="stats m-stats"></div>
+    <div class="two">
+      <div class="box m-calc">
+        <h3>Calculadora</h3>
+        <div class="calc-row">
+          <label>Pó (g)<input class="m-powder" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label class="m-scoop-wrap">ou medidas<input class="m-scoops" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        </div>
+        <div class="calc-out m-out"></div>
+      </div>
+      <div class="box">
+        <h3>Cronômetro</h3>
+        <div class="controls m-controls">
+          <div class="timer-line">
+            <span class="timer" role="timer"></span>
+            <select class="m-phase" aria-label="Etapa do cronômetro"></select>
+          </div>
+          <progress class="timer-meter" value="0" max="1" aria-hidden="true"></progress>
+          <div class="actions">
+            <button type="button" class="primary toggle">Iniciar</button>
+            <button type="button" class="reset">Reiniciar</button>
+          </div>
+          <p class="status" role="status"></p>
+        </div>
+        <p class="note m-timer-note"></p>
+      </div>
+    </div>
+    <details class="m-table-wrap"><summary>Ficha técnica completa</summary><table class="table"><tbody class="m-table"></tbody></table></details>
+    <details><summary>Técnica de manipulação</summary><ol class="steps m-steps"></ol></details>
+    <details class="m-custom"><summary>Minhas anotações <span class="m-indicator"></span></summary>
+      <p class="note">Para este produto. Ficam salvas neste navegador.</p>
+      <form class="m-form">
+        <div class="custom-fields">
+          <label>Pó (g)<input name="powder" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Água (ml)<input name="water" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Tempo de mistura (s)<input name="mix" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label class="wide">Observações / lote<textarea name="note" rows="2" maxlength="1000"></textarea></label>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button type="submit" class="primary">Salvar anotações</button>
+          <button type="button" class="m-remove">Restaurar padrão</button>
+        </div>
+        <p class="status m-custom-status" role="status"></p>
+      </form>
+    </details>
+    <p class="note m-source"></p>
+    <div class="m-pending-wrap"><p class="note"><strong>Marcas a cadastrar</strong> (aguardando bula oficial):</p><div class="tags m-pending"></div></div>
+  </div>
+</template>
+
+<dialog id="about-dialog" class="source-dialog about-dialog" aria-labelledby="about-title">
+  <div class="source-toolbar">
+    <h2 id="about-title">Sobre o guia</h2>
+    <button id="about-close" type="button" autofocus>Fechar ×</button>
+  </div>
+  <div class="about-body">
+    <p><strong>Desenvolvido por Matheus Melo</strong><br><a href="https://www.instagram.com/dr.matheus.melo/" data-external-tab>Instagram · @dr.matheus.melo</a></p>
+    <p>© 2026 Matheus Melo. Todos os direitos reservados sobre o desenvolvimento e a apresentação deste guia.</p>
+    <p>Uso pessoal permitido. Para redistribuir, modificar ou comercializar este guia, solicite autorização de Matheus Melo pelo Instagram. Preserve os créditos e as fontes dos fabricantes.</p>
+    <p>Os valores técnicos vêm das instruções dos fabricantes indicadas em cada ficha. As anotações pessoais aparecem destacadas em bege. Confira sempre a bula do lote em uso.</p>
+  </div>
+</dialog>
+<dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+  <div class="source-shell">
+    <div class="source-toolbar"><h2 id="source-title">Fonte do fabricante</h2><button id="source-close" type="button" autofocus>Fechar ×</button></div>
+    <p class="source-help">A fonte precisa de internet. Se o site bloquear a exibição ou o PDF ficar em branco, use <a id="source-fallback" target="_blank" rel="noopener noreferrer" data-external-tab>Abrir em outra aba</a>.</p>
+    <iframe id="source-frame" title="Consulta à fonte do fabricante" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fmt = (n, d = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+/* ---------- Biblioteca de materiais ----------
+   official: dados do fabricante · mine: anotação pessoal (Dr. Matheus)
+   ratio = ml de água por g de pó                                        */
+const LIB = {
+  alg: {
+    label: 'Alginato',
+    pending: ['Cavex ColorChange', 'Cavex Cream', 'Ezact Krom (Vigodent)', 'Algi-Gel (Maquira)', 'Moldeer Fast (DFL)', 'Kromopan (Lascod)', 'Jeltrate Dustless (Dentsply)'],
+    items: {
+      avagel: {
+        name: 'Dentsply Sirona · Avagel',
+        badge: 'Bula Rev02', state: 'ok',
+        ratio: 18 / 8.5, scoop: { g: 8.5, ml: 18, label: 'medida' },
+        mine: { powder: 17, water: 36, text: '2 medidas de pó + 2 de água · 1 arcada' },
+        stats: [
+          ['Pó / água', '8,5 g + 18 ml', '1 medida de cada · hemiarcada'],
+          ['Arcada completa', '17 g + 36 ml', '2 medidas de cada'],
+          ['Indicador', 'Rosa → branco', 'Remova quando voltar ao branco'],
+          ['Na boca', 'Imóvel', 'Até 1 min após o início da presa']
+        ],
+        phases: [],
+        timerNote: 'A bula não publica tempos de trabalho e presa. Guie-se pela cor: quando voltar ao branco, remova.',
+        table: [
+          ['Tipo', 'Alginato cromático com clorexidina'],
+          ['Proporção', '8,5 g de pó para 18 ml de água (1 medida de cada)'],
+          ['Tempos de mistura, trabalho e presa', 'Não informados na bula'],
+          ['Vazamento', 'Imediato. Se não for possível, guardar em umidificador'],
+          ['Conservação', 'Ao abrigo de calor e umidade'],
+          ['Contraindicação', 'Não misturar com outros alginatos']
+        ],
+        steps: [
+          'Use máscara: o pó contém sílica.',
+          'Dose 1 medida de pó (8,5 g) para 1 de água (18 ml) por hemiarcada, ou 2 + 2 para a arcada.',
+          'Espatule até a cor rosa ficar homogênea.',
+          'Leve a moldeira em posição comprimindo levemente e faça as correções musculares.',
+          'Mantenha a moldeira imóvel até 1 min após o início da presa.',
+          'Quando o material voltar ao branco, remova e lave em água corrente.',
+          'Desinfete o molde e vaze o gesso imediatamente.'
+        ],
+        source: ['Dentsply Sirona · Instruções de uso Alginatos/Avagel, 1100-PIR-DFU 0083 Rev02', 'https://cdn.dentalspeed.com/pdfs/instrucoes-de-uso-avagel-dentsply-sirona.pdf']
+      },
+      hydrogum5: {
+        name: 'Zhermack · Hydrogum 5',
+        badge: 'Ficha Zhermack', state: 'ok',
+        ratio: 15 / 7, scoop: { g: 7, ml: 15, label: 'colher' },
+        mine: { powder: 14, water: 30, text: '2 medidas de pó + 2/3 de água · 1 arcada' },
+        stats: [
+          ['Pó / água', '7 g + 15 ml', '1 colher de pó + 1/3 do copo'],
+          ['Moldeira média superior', '14 g + 30 ml', '2 colheres + 2/3 do copo'],
+          ['Trabalho', '1:15', 'Já inclui a mistura'],
+          ['Presa', '2:15', 'Na boca: mín. 1:00']
+        ],
+        phases: [[30, 'Mistura · até 30 s'], [75, 'Trabalho · 1:15'], [135, 'Presa total · 2:15']],
+        timerNote: 'Comece a contar no início da mistura, com água a 23 °C.',
+        table: [
+          ['Presa', 'Rápida (extra fast na embalagem)'],
+          ['Proporção', '7 g de pó (1 colher rasa) para 15 ml de água (1/3 do copo)'],
+          ['Mistura', 'Até 30 s'],
+          ['Trabalho (inclui mistura)', '1:15 · bula 20.10: 1:05'],
+          ['Tempo na boca (mínimo)', '1:00 · bula 20.10: 0:45'],
+          ['Presa', '2:15 · bula 20.10: 1:50'],
+          ['Estabilidade', 'Até 5 dias em saco hermético a 23 °C'],
+          ['Gesso recomendado', 'Tipo 3 ou tipo 4']
+        ],
+        steps: [
+          'Agite o pote 2–3 vezes para soltar o pó.',
+          'Encha a colher sem compactar e rase com o cabo da espátula.',
+          'Coloque a água sobre o pó e misture (até 30 s).',
+          'Leve à moldeira e à boca antes do fim do tempo de trabalho.',
+          'Mantenha na boca pelo tempo mínimo e remova.',
+          'Lave, retire o excesso de água e desinfete logo em seguida.',
+          'Vaze de imediato, ou guarde em saco hermético por até 5 dias.'
+        ],
+        alert: 'A ficha atual da Zhermack e a bula impressa 20.10 trazem tempos diferentes. Confira a bula que veio com o seu lote.',
+        source: ['Zhermack · Hydrogum 5, ficha do produto e bula 20.10', 'https://www.zhermack.com/product/hydrogum-5/']
+      },
+      jeltrateplus: {
+        name: 'Dentsply Sirona · Jeltrate Plus',
+        badge: 'Tempos a confirmar', state: 'pending',
+        ratio: 20 / 10.5, defaultPowder: 10.5,
+        stats: [
+          ['Pó / água', '10,5 g + 20 ml', 'Tabela comparativa Dentsply'],
+          ['Tipo', 'I', 'Presa rápida'],
+          ['Trabalho', 'A confirmar', 'Ver embalagem'],
+          ['Presa', 'A confirmar', 'Ver embalagem']
+        ],
+        phases: [],
+        timerNote: 'Tempos ainda não cadastrados. Confira na embalagem.',
+        table: [['Proporção', '10,5 g de pó para 20 ml de água'], ['Tipo / presa', 'Tipo I · rápida']],
+        steps: ['Siga a proporção da embalagem. Não altere a relação pó/água para mudar o tempo de presa: ajuste pela temperatura da água.'],
+        source: ['Dentsply Sirona · tabela comparativa da linha Jeltrate (página do fabricante, hoje fora do ar)', '']
+      }
+    }
+  },
+  ges: {
+    label: 'Gesso',
+    pending: ['Herostone (Coltene/Vigodent)', 'Durone IV (Dentsply)', 'Dent-Mix 4 (Asfer)', 'Elite Model · tipo III (Zhermack)', 'Gesso tipo III Asfer'],
+    items: {
+      durastone: {
+        name: 'Durastone · Especial tipo IV (salmão)',
+        badge: 'Dados do rótulo', state: 'pending',
+        ratio: 0.23,
+        mine: { powder: 100, water: 23, mix: 30, text: '100 g + 23 ml · 30 s na espatuladora' },
+        stats: [
+          ['Água / pó', '23 ml / 100 g', 'Rótulo do produto'],
+          ['Na espatuladora', '30 s', 'Sua anotação', 'mine'],
+          ['Presa inicial', '11–13 min', 'Final: 20–25 min'],
+          ['Expansão', '≤ 0,20%', 'Compressão seca 540 kgf/cm²']
+        ],
+        phases: [[30, 'Vácuo · 30 s (anotação)'], [780, 'Presa inicial · 13 min'], [1500, 'Presa final · 25 min']],
+        timerNote: 'Comece a contar quando ligar a espatuladora.',
+        table: [
+          ['Indicação', 'Troqueis e modelos de trabalho'],
+          ['Proporção', '23 ml de água para 100 g de pó'],
+          ['Presa inicial', '11–13 min'],
+          ['Presa final', '20–25 min'],
+          ['Expansão de presa', '0,20% (máx.)'],
+          ['Compressão', 'Úmida 350 kgf/cm² · seca 540 kgf/cm²']
+        ],
+        steps: [
+          'Meça a água e coloque na caneca. Depois polvilhe o pó sobre a água.',
+          'Pré-misture à mão até molhar todo o pó.',
+          'Leve à espatuladora a vácuo pelo tempo da sua anotação (30 s).',
+          'Despressurize, vaze sob vibração e aguarde a presa final antes de remover.'
+        ],
+        alert: 'Valores copiados do rótulo por distribuidores. Confira a embalagem, porque a ficha do fabricante não foi localizada.',
+        source: ['Dental Cremer · Gesso Pedra Especial Tipo IV Durastone (dados do rótulo)', 'https://www.dentalcremer.com.br/gesso-pedra-especial-tipo-iv-durastone-658330.html']
+      },
+      zeroarti: {
+        name: 'Dentona · ZERO arti',
+        badge: 'Gesso de articulação', state: 'alert',
+        ratio: 0.30,
+        mine: { powder: 100, water: 30, mix: 30, text: '100 g + 30 ml · 30 s · anotado como “Especial IV Zero Exp.”' },
+        stats: [
+          ['Água / pó', '30 ml / 100 g', 'Fabricante'],
+          ['Na espatuladora', '30 s', 'Sua anotação', 'mine'],
+          ['Trabalho', '2–3 min', 'Presa: 5–6 min'],
+          ['Expansão', '0,00%', 'Expansão zero']
+        ],
+        phases: [[30, 'Vácuo · 30 s (anotação)'], [180, 'Trabalho · até 3 min'], [360, 'Presa · 6 min']],
+        timerNote: 'Presa rápida: monte o articulador antes de misturar.',
+        table: [
+          ['Classificação', 'Gesso especial de articulação (montagem em articulador)'],
+          ['Proporção', '30 ml de água para 100 g de pó'],
+          ['Trabalho', '≈ 2–3 min'],
+          ['Presa', '5–6 min'],
+          ['Expansão', '0,00%']
+        ],
+        steps: [
+          'Deixe modelos e articulador prontos: a presa é rápida.',
+          'Água na caneca, depois o pó. Pré-misture à mão.',
+          'Misture na espatuladora (sua anotação: 30 s).',
+          'Despressurize e monte em seguida.'
+        ],
+        alert: 'O produto Dentona com 30 ml/100 g e expansão zero é o ZERO arti, um gesso de articulação, não um tipo IV para troquel. Confira se é o mesmo produto do seu pote.',
+        source: ['Dentona AG · ZERO arti (ficha do fabricante, MedicalExpo)', 'https://www.medicalexpo.com/prod/dentona-ag/product-4580976-1153620.html']
+      },
+      eliterock: {
+        name: 'Zhermack · Elite Rock (tipo IV)',
+        badge: 'Ficha Zhermack', state: 'ok',
+        ratio: 0.20,
+        stats: [
+          ['Água / pó', '20 ml / 100 g', 'Fabricante'],
+          ['Vácuo', '0:30', 'Manual: 1:00'],
+          ['Trabalho', '12:00', 'Presa (Vicat): 14:00'],
+          ['Remoção', '45 min', 'Expansão 2 h: 0,08%']
+        ],
+        phases: [[30, 'Vácuo · 30 s'], [720, 'Trabalho · 12 min'], [840, 'Presa Vicat · 14 min'], [2700, 'Remoção · 45 min']],
+        timerNote: 'Tempos contados a partir do início da mistura.',
+        table: [
+          ['Proporção', '20 ml / 100 g'],
+          ['Mistura manual / vácuo', '1:00 / 0:30'],
+          ['Trabalho', '12:00'],
+          ['Presa (Vicat)', '14:00'],
+          ['Remoção', '45:00'],
+          ['Expansão 2 h / 48 h', '0,08% / 0,19%'],
+          ['Compressão 1 h / 48 h', '52 MPa / 81 MPa'],
+          ['Versão Fast', 'Trabalho 5:00 · Vicat 9:00 · remoção 25:00']
+        ],
+        steps: ['Água na caneca, depois o pó.', 'Pré-misture à mão até molhar o pó.', 'Misture a vácuo por 30 s.', 'Vaze sob vibração e remova após 45 min.'],
+        source: ['Zhermack · Elite Rock, ficha técnica', 'https://www.zhermack.com/product/elite-rock']
+      },
+      fujirock: {
+        name: 'GC · Fujirock EP Premium (tipo IV)',
+        badge: 'Folheto GC 2016', state: 'pending',
+        ratio: 0.20,
+        stats: [
+          ['Água / pó', '20 ml / 100 g', 'Fabricante'],
+          ['Mistura', '15 s + 45 s', 'Manual + vácuo'],
+          ['Presa', '9–12 min', 'Remoção 25–35 min'],
+          ['Expansão 2 h', '≤ 0,09%', 'Compressão ≈ 60 MPa']
+        ],
+        phases: [[15, 'Pré-mistura · 15 s'], [45, 'Vácuo · 45 s'], [720, 'Presa · 12 min'], [2100, 'Remoção · 35 min']],
+        timerNote: 'Linha Classic: presa 10–13 min e remoção 30–40 min.',
+        table: [
+          ['Proporção', '20 ml / 100 g'],
+          ['Mistura', '15 s manual + 45 s a vácuo'],
+          ['Presa (Premium)', '9–12 min'],
+          ['Remoção (Premium)', '25–35 min'],
+          ['Classic (Golden Brown, Topaz Beige)', 'Presa 10–13 min · remoção 30–40 min'],
+          ['Expansão 2 h', '≤ 0,09%']
+        ],
+        steps: ['Água na caneca, depois o pó.', 'Pré-misture à mão por 15 s.', 'Misture a vácuo por 45 s.', 'Vaze sob vibração.'],
+        alert: 'Folheto de 2016. Confira a instrução atual que vem na embalagem.',
+        source: ['GC Europe · folheto Fujirock EP (04/2016)', 'https://www.medplus.sk/file/9579/produktovy-letak.pdf']
+      },
+      herodent: {
+        name: 'Vigodent · Herodent (tipo III)',
+        badge: 'A confirmar no rótulo', state: 'pending',
+        ratio: 0.30,
+        stats: [
+          ['Água / pó', '30 ml / 100 g', 'Citado em estudo'],
+          ['Mistura', 'A confirmar', 'Ver embalagem'],
+          ['Presa', 'A confirmar', 'Ver embalagem'],
+          ['Indicação', 'Modelos', 'Estudo e trabalho']
+        ],
+        phases: [],
+        timerNote: 'Tempos ainda não cadastrados. Preencha em “Minhas anotações”.',
+        table: [['Proporção', '30 ml / 100 g, como “recomendado pelo fabricante” em estudo publicado']],
+        steps: ['Confira proporção e tempos no rótulo do seu pote antes de usar.'],
+        alert: 'Ficha oficial não localizada. Fotografe o rótulo para cadastrarmos os dados.',
+        source: ['Estudo publicado que usa Herodent (proporção informada pelos autores)', '']
+      }
+    }
+  },
+  sil: {
+    label: 'Silicone',
+    pending: ['Express XT Putty (Solventum)', 'Variotime (Kulzer)', 'Futura AD (DFL)', 'Silic-One (FGM)', 'Speedex (Coltene)', 'Optosil / Xantopren (Kulzer)', 'Clonage (DFL)', 'Perfil (Vigodent)'],
+    items: {
+      elitehd: {
+        name: 'Zhermack · Elite HD+ · presa normal',
+        badge: 'Adição · Ficha Zhermack', state: 'ok', noCalc: true,
+        stats: [
+          ['Proporção', '1:1', 'Base + catalisador'],
+          ['Trabalho', '2:00', 'Inclui a mistura'],
+          ['Na boca', '3:30', 'A 35 °C'],
+          ['Presa', '5:30', 'Do início da mistura']
+        ],
+        phases: [[120, 'Trabalho · 2:00'], [210, 'Na boca · 3:30'], [330, 'Presa total · 5:30']],
+        timerNote: 'Mesmos tempos para Putty Soft e Light Body na presa normal.',
+        table: [
+          ['Putty Soft · normal', 'Trabalho 2:00 · boca 3:30 · presa 5:30'],
+          ['Light Body · normal', 'Trabalho 2:00 · boca 3:30 · presa 5:30'],
+          ['Proporção', '1:1 (massa: colheres iguais · fluido: pistola 1:1)']
+        ],
+        steps: ['Dose colheres iguais de base e catalisador da massa.', 'Misture com as pontas dos dedos até a cor ficar uniforme, sem estrias.', 'Respeite o tempo de trabalho e mantenha na boca pelo tempo indicado.'],
+        source: ['Zhermack · Elite HD+ Putty Soft / Light Body', 'https://www.zhermack.com/product/elite-hd-putty-soft']
+      },
+      elitehdfast: {
+        name: 'Zhermack · Elite HD+ · presa rápida',
+        badge: 'Adição · Ficha Zhermack', state: 'ok', noCalc: true,
+        stats: [
+          ['Proporção', '1:1', 'Base + catalisador'],
+          ['Trabalho', '1:30', 'Inclui a mistura'],
+          ['Na boca', '2:30', 'A 35 °C'],
+          ['Presa', '4:00', 'Do início da mistura']
+        ],
+        phases: [[90, 'Trabalho · 1:30'], [150, 'Na boca · 2:30'], [240, 'Presa total · 4:00']],
+        timerNote: 'Mesmos tempos para Putty Soft e Light Body na presa rápida.',
+        table: [['Putty Soft · fast', 'Trabalho 1:30 · boca 2:30 · presa 4:00'], ['Light Body · fast', 'Trabalho 1:30 · boca 2:30 · presa 4:00 (pistola 1:1)']],
+        steps: ['Dose colheres iguais de base e catalisador.', 'Misture até a cor ficar uniforme.', 'Trabalhe rápido: tempo de trabalho de 1:30.'],
+        source: ['Zhermack · Elite HD+ Putty Soft / Light Body', 'https://www.zhermack.com/product/elite-hd-putty-soft']
+      },
+      expressxt: {
+        name: 'Solventum (3M) · Express XT Light Body',
+        badge: 'Fluido · massa a confirmar', state: 'pending', noCalc: true,
+        stats: [
+          ['Técnica', '2 passos', 'Com massa densa'],
+          ['Trabalho na boca', '0:30', 'Fluido'],
+          ['Presa na boca', '3:30', 'Fluido'],
+          ['Massa (Putty)', 'A confirmar', 'Ver bula do código']
+        ],
+        phases: [[30, 'Trabalho · 0:30'], [210, 'Presa na boca · 3:30']],
+        timerNote: 'Tempos do fluido Light Body (código 36974).',
+        table: [['Light Body', 'Trabalho oral 30 s · presa oral 3:30'], ['Putty Quick / Soft', 'Não localizados']],
+        steps: ['Use o fluido sobre a moldagem preliminar com a massa (técnica de 2 passos).'],
+        source: ['3M · Express XT Light Body Refill 36974', 'https://3m.co.id/3M/en_ID/p/d/v000058301']
+      },
+      zetaplus: {
+        name: 'Zhermack · Zetaplus + Oranwash L',
+        badge: 'Condensação · Ficha Zhermack', state: 'ok', noCalc: true,
+        stats: [
+          ['Catalisador', 'Indurent Gel', 'Dose pela escala do kit'],
+          ['Trabalho', '1:15 / 1:30', 'Zetaplus / Oranwash L'],
+          ['Na boca', '3:30', 'A 35 °C'],
+          ['Presa', '4:45 / 5:00', 'Zetaplus / Oranwash L']
+        ],
+        phases: [[75, 'Zetaplus · trabalho 1:15'], [285, 'Zetaplus · presa 4:45'], [90, 'Oranwash L · trabalho 1:30'], [300, 'Oranwash L · presa 5:00']],
+        timerNote: 'Comece a contar no início da mistura, a 23 °C.',
+        table: [
+          ['Zetaplus (massa)', 'Trabalho 1:15 · boca 3:30 · presa 4:45'],
+          ['Oranwash L (fluido)', 'Trabalho 1:30 · boca 3:30 · presa 5:00'],
+          ['Catalisador', 'Indurent Gel · dosagem pela escala do kit (ver bula)']
+        ],
+        steps: ['Dose a massa com a colher do kit e o Indurent Gel conforme a escala.', 'Misture até a cor ficar uniforme.', 'Silicone de condensação contrai com o tempo: vaze o modelo o quanto antes.'],
+        source: ['Zhermack · Zetaplus e Oranwash L', 'https://www.zhermack.com/product/zetaplus']
+      }
+    }
+  }
+};
+
+/* ---------- Armazenamento ---------- */
+const storageKey = 'esteriliza-molda-v1';
+function readSaved() {
+  try { const s = JSON.parse(localStorage.getItem(storageKey) || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; }
+  catch { return {}; }
+}
+function saveData(update) {
+  try { localStorage.setItem(storageKey, JSON.stringify({ ...readSaved(), ...update })); byId('storage-status').hidden = true; return true; }
+  catch { byId('storage-status').textContent = 'Este navegador não permitiu salvar. Os controles continuam funcionando nesta sessão.'; byId('storage-status').hidden = false; return false; }
+}
+
+/* ---------- Som ---------- */
+const soundEnabled = byId('sound-enabled');
+soundEnabled.checked = readSaved().sound !== false;
+let audioContext;
+async function prepareAudio() {
+  if (!soundEnabled.checked) return false;
+  try {
+    const Engine = window.AudioContext || window.webkitAudioContext;
+    if (!Engine) throw new Error();
+    audioContext ??= new Engine();
+    await audioContext.resume();
+    return audioContext.state === 'running';
+  } catch { byId('sound-status').textContent = 'Som indisponível neste navegador.'; return false; }
+}
+function playAlarm() {
+  if (!soundEnabled.checked) return;
+  if (!audioContext || audioContext.state !== 'running') { byId('sound-status').textContent = 'Som suspenso pelo navegador. Use “Testar som”.'; return; }
+  const now = audioContext.currentTime;
+  for (let i = 0; i < 3; i++) {
+    const o = audioContext.createOscillator(), v = audioContext.createGain(), t = now + i * 0.35;
+    o.frequency.value = 880;
+    v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(0.15, t + 0.02); v.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    o.connect(v); v.connect(audioContext.destination); o.start(t); o.stop(t + 0.27);
+    o.onended = () => { o.disconnect(); v.disconnect(); };
+  }
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+soundEnabled.addEventListener('change', () => { saveData({ sound: soundEnabled.checked }); byId('sound-status').textContent = ''; if (soundEnabled.checked) void prepareAudio(); });
+byId('sound-test').addEventListener('click', async () => {
+  if (!soundEnabled.checked) { byId('sound-status').textContent = 'Ative o aviso sonoro para testar.'; return; }
+  if (await prepareAudio()) { playAlarm(); byId('sound-status').textContent = 'Som de teste reproduzido.'; }
+});
+
+/* ---------- Cronômetro ---------- */
+function makeTimer(container, labelFn) {
+  const display = container.querySelector('.timer'), meter = container.querySelector('.timer-meter');
+  const toggle = container.querySelector('.toggle'), reset = container.querySelector('.reset'), status = container.querySelector('.status');
+  let duration = 0, remaining = 0, deadline = null, interval = null;
+  const listeners = [];
+  function render() {
+    const s = Math.ceil(remaining / 1000);
+    display.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    toggle.textContent = deadline !== null ? 'Pausar' : remaining < duration && remaining > 0 ? 'Retomar' : 'Iniciar';
+    meter.value = duration ? 1 - remaining / duration : 0;
+    container.dataset.state = deadline !== null ? 'running' : duration && remaining === 0 ? 'done' : 'idle';
+    toggle.disabled = remaining === 0;
+    reset.disabled = remaining === duration && deadline === null;
+    listeners.forEach(fn => fn(container.dataset.state));
+  }
+  function stop() { clearInterval(interval); interval = null; deadline = null; }
+  function tick() {
+    if (deadline === null) return;
+    remaining = Math.max(0, deadline - Date.now());
+    if (remaining === 0) { stop(); status.textContent = 'Tempo encerrado: ' + labelFn() + '.'; playAlarm(); }
+    render();
+  }
+  function setDuration(seconds) { stop(); duration = seconds * 1000; remaining = duration; status.textContent = ''; render(); }
+  toggle.addEventListener('click', () => {
+    if (duration === 0) return;
+    if (deadline !== null) { tick(); if (remaining > 0) { stop(); status.textContent = 'Cronômetro pausado.'; } }
+    else if (remaining > 0) { void prepareAudio(); deadline = Date.now() + remaining; interval = setInterval(tick, 200); status.textContent = 'Em andamento.'; }
+    render();
+  });
+  reset.addEventListener('click', () => setDuration(duration / 1000));
+  document.addEventListener('visibilitychange', tick);
+  return { setDuration, onState: fn => listeners.push(fn) };
+}
+
+/* ---------- Autoclave ---------- */
+const acStep = byId('ac-step');
+const acTimer = makeTimer(byId('ac-controls'), () => acStep.selectedOptions[0].textContent.split(' · ')[0].toLowerCase());
+acStep.addEventListener('change', () => acTimer.setDuration(Number(acStep.value)));
+acTimer.setDuration(Number(acStep.value));
+const acChecks = [...byId('ac-checks').querySelectorAll('input')];
+function acUpdate() {
+  const n = acChecks.filter(c => c.checked).length;
+  byId('ac-count').textContent = n + ' de ' + acChecks.length + ' itens conferidos';
+  byId('ac-progress').value = n;
+}
+acChecks.forEach(c => c.addEventListener('change', acUpdate));
+byId('ac-new').addEventListener('click', () => { acChecks.forEach(c => { c.checked = false; }); acUpdate(); acStep.value = '960'; acTimer.setDuration(960); });
+acUpdate();
+
+/* ---------- Módulos de material ---------- */
+const tpl = byId('material-template');
+document.querySelectorAll('.material').forEach(host => {
+  const cat = host.dataset.cat, lib = LIB[cat];
+  host.append(tpl.content.cloneNode(true));
+  const q = s => host.querySelector(s);
+  const sel = q('.m-select'), label = q('.m-label');
+  const uid = 'm-' + cat;
+  sel.id = uid + '-select'; label.htmlFor = sel.id; label.textContent = lib.label;
+  Object.entries(lib.items).forEach(([id, it]) => sel.append(new Option(it.name, id)));
+  const pend = q('.m-pending');
+  lib.pending.forEach(n => { const s = document.createElement('span'); s.textContent = n; pend.append(s); });
+  q('.m-pending-wrap').hidden = !lib.pending.length;
+
+  const phase = q('.m-phase');
+  const timer = makeTimer(q('.m-controls'), () => phase.selectedOptions[0]?.textContent.split(' · ')[0].toLowerCase() || 'etapa');
+  q('.m-controls .timer').setAttribute('aria-label', 'Tempo restante · ' + lib.label);
+  if (cat === 'ges') timer.onState(st => byId('mixer-art').classList.toggle('mixer-running', st === 'running' && Number(phase.value) <= 60));
+  phase.addEventListener('change', () => timer.setDuration(Number(phase.value)));
+
+  const powder = q('.m-powder'), scoops = q('.m-scoops'), out = q('.m-out');
+  powder.id = uid + '-powder';
+  const item = () => lib.items[sel.value];
+  const custom = () => readSaved().notes?.[cat + ':' + sel.value];
+
+  function renderCalc(from) {
+    const it = item();
+    if (it.noCalc) return;
+    if (from === 'scoops' && it.scoop) powder.value = scoops.value === '' ? '' : +(Number(scoops.value) * it.scoop.g).toFixed(2);
+    else if (it.scoop) scoops.value = powder.value === '' ? '' : +(Number(powder.value) / it.scoop.g).toFixed(2);
+    out.replaceChildren();
+    const g = Number(powder.value);
+    if (!powder.value || !(g > 0)) { const d = document.createElement('div'); d.textContent = 'Informe a quantidade de pó.'; out.append(d); return; }
+    const add = (txt, val, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; const s = document.createElement('span'); s.textContent = txt; const b = document.createElement('strong'); b.textContent = val; d.append(s, b); out.append(d); };
+    add(it.state === 'ok' ? 'Água · fabricante' : 'Água · referência', fmt(g * it.ratio) + ' ml');
+    const c = custom(), mine = c && c.powder && c.water ? { powder: +c.powder, water: +c.water } : it.mine;
+    if (mine && mine.powder > 0) {
+      const r = mine.water / mine.powder;
+      if (Math.abs(r - it.ratio) / it.ratio > 0.01) add('Água · minha anotação', fmt(g * r) + ' ml', 'mine');
+    }
+  }
+  powder.addEventListener('input', () => renderCalc('powder'));
+  scoops.addEventListener('input', () => renderCalc('scoops'));
+
+  function statEl([t, v, sm, cls]) {
+    const d = document.createElement('div'); d.className = 'stat' + (cls ? ' ' + cls : '');
+    const p = document.createElement('p'); p.textContent = t;
+    const s = document.createElement('strong'); s.textContent = v;
+    d.append(p, s);
+    if (sm) { const x = document.createElement('small'); x.textContent = sm; d.append(x); }
+    return d;
+  }
+  function row(th, td, cls) {
+    const tr = document.createElement('tr'); const h = document.createElement('th'); h.scope = 'row'; h.textContent = th;
+    const c = document.createElement('td'); c.textContent = td; if (cls) c.className = cls; tr.append(h, c); return tr;
+  }
+
+  function renderPhases() {
+    const it = item(), c = custom();
+    const list = it.phases.map(([s, l]) => [s, l]);
+    if (c && Number(c.mix) > 0) list.unshift([Number(c.mix), 'Minha mistura · ' + mmss(Number(c.mix))]);
+    if (!list.length) list.push([60, 'Livre · 1 min'], [120, 'Livre · 2 min'], [180, 'Livre · 3 min'], [300, 'Livre · 5 min']);
+    phase.replaceChildren(...list.map(([s, l]) => new Option(l, s)));
+    timer.setDuration(list[0][0]);
+  }
+
+  function renderCustom() {
+    const c = custom(), form = q('.m-form');
+    ['powder', 'water', 'mix', 'note'].forEach(k => { form.elements[k].value = c?.[k] ?? ''; });
+    q('.m-indicator').textContent = c ? '· salvas' : '';
+    q('.m-custom-status').textContent = '';
+  }
+
+  function render() {
+    const it = item(), c = custom();
+    const badge = q('.m-badge');
+    badge.textContent = it.badge;
+    badge.classList.toggle('pending', it.state === 'pending');
+    badge.classList.toggle('alert', it.state === 'alert');
+    const al = q('.m-alert');
+    al.hidden = !it.alert; al.textContent = it.alert || '';
+    al.className = 'notice m-alert ' + (it.state === 'alert' ? 'alert' : 'pending');
+    const stats = it.stats.map(statEl);
+    if (it.mine && !it.stats.some(s => s[3] === 'mine')) stats.push(statEl(['Minha anotação', fmt(it.mine.powder) + ' g + ' + fmt(it.mine.water) + ' ml', it.mine.text, 'mine']));
+    if (c && (c.powder || c.water || c.mix)) {
+      const parts = [c.powder && fmt(c.powder) + ' g', c.water && fmt(c.water) + ' ml'].filter(Boolean).join(' + ');
+      stats.push(statEl(['Salvo por você', parts || mmss(Number(c.mix)), c.mix ? 'Mistura ' + mmss(Number(c.mix)) : (c.note || ''), 'mine']));
+    }
+    q('.m-stats').replaceChildren(...stats);
+    q('.m-stats').style.gridTemplateColumns = stats.length > 4 ? 'repeat(auto-fit,minmax(150px,1fr))' : '';
+
+    q('.m-calc').hidden = Boolean(it.noCalc);
+    q('.m-scoop-wrap').hidden = !it.scoop;
+    if (it.scoop) q('.m-scoop-wrap').firstChild.textContent = 'ou ' + it.scoop.label + 's (' + fmt(it.scoop.g) + ' g)';
+    if (!it.noCalc) { powder.value = it.mine?.powder ?? it.defaultPowder ?? 100; renderCalc('powder'); }
+
+    const rows = it.table.map(([a, b]) => row(a, b));
+    if (it.mine) rows.push(row('Minha anotação', it.mine.text, 'mine-cell'));
+    if (c?.note) rows.push(row('Minhas observações', c.note, 'mine-cell'));
+    q('.m-table').replaceChildren(...rows);
+    q('.m-steps').replaceChildren(...it.steps.map(s => { const li = document.createElement('li'); li.textContent = s; return li; }));
+    q('.m-timer-note').textContent = it.timerNote || '';
+    const src = q('.m-source');
+    src.replaceChildren('Fonte: ');
+    if (it.source[1]) { const a = document.createElement('a'); a.href = it.source[1]; a.textContent = it.source[0]; src.append(a); }
+    else src.append(it.source[0]);
+    renderPhases();
+    renderCustom();
+  }
+
+  q('.m-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, entry = Object.fromEntries(['powder', 'water', 'mix', 'note'].map(k => [k, f.elements[k].value.trim()]));
+    if (!Object.values(entry).some(Boolean)) { q('.m-custom-status').textContent = 'Preencha ao menos um campo.'; return; }
+    const notes = { ...readSaved().notes, [cat + ':' + sel.value]: entry };
+    if (saveData({ notes })) { render(); q('.m-custom').open = true; q('.m-custom-status').textContent = 'Anotações salvas para este produto.'; }
+  });
+  q('.m-remove').addEventListener('click', () => {
+    const notes = { ...readSaved().notes }; delete notes[cat + ':' + sel.value];
+    if (saveData({ notes })) { render(); q('.m-custom').open = true; q('.m-custom-status').textContent = 'Anotações apagadas.'; }
+  });
+
+  const saved = readSaved().sel?.[cat];
+  if (lib.items[saved]) sel.value = saved;
+  sel.addEventListener('change', () => { render(); saveData({ sel: { ...readSaved().sel, [cat]: sel.value } }); });
+  render();
+});
+
+/* ---------- Fontes na lista do rodapé ---------- */
+const srcList = byId('sources-list'), seen = new Set([...srcList.querySelectorAll('a')].map(a => a.getAttribute('href')));
+Object.values(LIB).forEach(l => Object.values(l.items).forEach(it => {
+  const [t, u] = it.source; if (!u || seen.has(u)) return; seen.add(u);
+  const li = document.createElement('li'), a = document.createElement('a'); a.href = u; a.textContent = t; li.append(a); srcList.append(li);
+}));
+
+/* ---------- Tema ---------- */
+const theme = byId('theme');
+function setTheme(dark) { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; theme.setAttribute('aria-pressed', String(dark)); theme.textContent = dark ? 'Tema claro' : 'Tema escuro'; }
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') === 'false'));
+
+/* ---------- Diálogos ---------- */
+const aboutDialog = byId('about-dialog'), sourceDialog = byId('source-dialog'), sourceFrame = byId('source-frame');
+byId('about-open').addEventListener('click', () => { aboutDialog.showModal(); document.body.classList.add('modal-open'); });
+byId('about-close').addEventListener('click', () => aboutDialog.close());
+aboutDialog.addEventListener('close', () => { if (!sourceDialog.open) document.body.classList.remove('modal-open'); });
+byId('source-close').addEventListener('click', () => sourceDialog.close());
+sourceDialog.addEventListener('close', () => { sourceFrame.removeAttribute('src'); if (!aboutDialog.open) document.body.classList.remove('modal-open'); });
+sourceDialog.addEventListener('click', e => {
+  if (e.target !== sourceDialog) return;
+  const r = sourceDialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sourceDialog.close();
+});
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href]');
+  if (!link || link.hasAttribute('data-external-tab') || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const url = new URL(link.href);
+  if (!['https:', 'http:'].includes(url.protocol)) return;
+  e.preventDefault();
+  byId('source-title').textContent = link.textContent.trim() || 'Fonte do fabricante';
+  byId('source-fallback').href = url.href;
+  sourceFrame.src = url.href;
+  sourceDialog.showModal();
+  document.body.classList.add('modal-open');
+});
+</script>
+</body>
+</html>

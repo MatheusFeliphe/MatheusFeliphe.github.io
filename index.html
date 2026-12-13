@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script src="senha.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b3a55">
+<title>Biblioteca Técnica · Dr. Matheus Melo</title>
+<meta name="author" content="Matheus Melo">
+<meta name="robots" content="noindex, noarchive, nosnippet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232b3a55%22/%3E%3Ctext x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2233%22 font-weight=%22800%22 fill=%22white%22%3EMM%3C/text%3E%3C/svg%3E">
+<style>
+:root { color-scheme:light; --bg:#f4f5f8; --paper:#fff; --ink:#1e2436; --muted:#5a6176; --line:#dde0ea; --accent:#2b3a55; --soft:#eceef5 }
+:root[data-theme=dark] { color-scheme:dark; --bg:#12151f; --paper:#1b1f2c; --ink:#eef0f7; --muted:#b4b9cc; --line:#363c52; --accent:#b9c6f0; --soft:#262b3d }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif }
+main,.top { max-width:1040px; margin:auto; padding-inline:clamp(14px,4vw,40px) }
+header { border-bottom:1px solid var(--line) }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:64px; font-weight:750 }
+button,input { font:inherit; color:inherit; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:7px 12px }
+button { cursor:pointer; font-weight:650 }
+h1,h2,p { margin:0 }
+h1 { font:normal clamp(2.3rem,6vw,4rem)/1 Georgia,serif; letter-spacing:-.05em; margin-top:30px }
+.lead { color:var(--muted); margin-top:12px }
+#search { width:100%; margin:22px 0 6px; font-size:16px }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; margin-top:14px }
+.card { display:flex; flex-direction:column; gap:8px; padding:20px; border:1px solid var(--line); border-radius:18px; background:var(--paper); color:inherit; text-decoration:none; border-top:5px solid var(--c) }
+.card:hover { box-shadow:0 10px 26px #0000000f; transform:translateY(-2px) }
+.card .tag { align-self:flex-start; font-size:.8rem; font-weight:700; padding:4px 10px; border-radius:100px; background:var(--soft); color:var(--muted) }
+.card h2 { font-size:1.3rem; letter-spacing:-.02em }
+.card p { color:var(--muted); font-size:.93rem }
+.card span.go { margin-top:auto; font-weight:700; color:var(--c) }
+:root[data-theme=dark] .card span.go { filter:brightness(1.6) }
+.empty { color:var(--muted); margin-top:14px }
+footer { margin:34px 0; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:16px }
+footer a { color:var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) { .card { transition:transform .2s, box-shadow .2s } }
+</style>
+</head>
+<body>
+<header><div class="top"><span>Biblioteca Técnica</span><button id="theme" type="button" aria-pressed="false">Tema escuro</button></div></header>
+<main>
+  <h1>Biblioteca técnica</h1>
+  <p class="lead">Guias interativos de consulta rápida para o consultório · Dr. Matheus Melo</p>
+  <label for="search" style="position:absolute;left:-9999px">Buscar guia</label>
+  <input id="search" type="search" placeholder="Buscar: autoclave, alginato, resina, antibiótico…">
+  <div class="grid" id="grid">
+    <a class="card" href="esterilizacao-moldagem.html" style="--c:#0f6577" data-k="autoclave cristofoli vitale esterilização alginato gesso silicone espatuladora vácuo vrc moldagem avagel hydrogum">
+      <span class="tag">Esterilização · Materiais</span>
+      <h2>Esterilização e moldagem</h2>
+      <p>Autoclave Vitale 21 L, espatuladora VRC, alginatos, gessos e silicones, com calculadoras e cronômetros.</p>
+      <span class="go">Abrir guia →</span>
+    </a>
+    <a class="card" href="resina.html" style="--c:#4b3ab1" data-k="resina impressão 3d lavagem cura makertech fgm voxelprint phrozen anycubic">
+      <span class="tag">Impressão 3D</span>
+      <h2>Resin Guide 3D</h2>
+      <p>Parâmetros de impressão, lavagem e pós-cura das resinas, com cronômetros e checklist.</p>
+      <span class="go">Abrir guia →</span>
+    </a>
+    <a class="card" href="farmacologia.html" style="--c:#146b58" data-k="farmacologia antibiótico analgésico anti-inflamatório corticoide dose pediátrica prescrição">
+      <span class="tag">Farmacologia</span>
+      <h2>Guia de farmacologia</h2>
+      <p>Antibióticos, analgésicos, anti-inflamatórios e calculadora de doses pediátricas.</p>
+      <span class="go">Abrir guia →</span>
+    </a>
+  </div>
+  <p class="empty" id="empty" hidden>Nenhum guia encontrado.</p>
+  <footer>
+    <p><strong>Desenvolvido por Matheus Melo</strong> · <a href="https://www.instagram.com/dr.matheus.melo/">@dr.matheus.melo</a></p>
+    <p>© 2026 Matheus Melo. Todos os direitos reservados. Material de consulta: confira sempre as instruções vigentes dos fabricantes.</p>
+  </footer>
+</main>
+<script>
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const cards = [...document.querySelectorAll('.card')];
+document.getElementById('search').addEventListener('input', e => {
+  const q = norm(e.target.value.trim()); let n = 0;
+  cards.forEach(c => { const hit = !q || norm(c.textContent + ' ' + c.dataset.k).includes(q); c.hidden = !hit; n += hit; });
+  document.getElementById('empty').hidden = n > 0;
+});
+const theme = document.getElementById('theme');
+function setTheme(d) { document.documentElement.dataset.theme = d ? 'dark' : 'light'; theme.setAttribute('aria-pressed', String(d)); theme.textContent = d ? 'Tema claro' : 'Tema escuro'; }
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') === 'false'));
+</script>
+</body>
+</html>
